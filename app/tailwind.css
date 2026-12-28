@@ -3,145 +3,129 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    font-family: 'Syne', sans-serif;
-  }
-
-  /* html {
-    @apply scroll-smooth;
-  } */
-
   :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --background: 42 26% 90%;
+    --foreground: 90 5% 8%;
+    --card: 43 29% 95%;
+    --card-foreground: 90 5% 8%;
+    --popover: 43 29% 95%;
+    --popover-foreground: 90 5% 8%;
+    --primary: 161 46% 15%;
+    --primary-foreground: 43 29% 95%;
+    --secondary: 41 20% 84%;
+    --secondary-foreground: 90 5% 8%;
+    --muted: 41 20% 84%;
+    --muted-foreground: 48 5% 28%;
+    --accent: 161 46% 15%;
+    --accent-foreground: 43 29% 95%;
+    --destructive: 14 69% 42%;
+    --destructive-foreground: 43 29% 95%;
+    --border: 90 5% 8% / 0.14;
+    --input: 90 5% 8% / 0.18;
+    --ring: 161 46% 15%;
+    --radius: 0.75rem;
   }
-  :root[class~='dark'] {
-    --background: 0 0% 0%;
-    --foreground: 210 20% 98%;
-    --card: 0 0% 0%;
-    --card-foreground: 210 20% 98%;
-    --popover: 0 0% 0%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+
+  * {
+    @apply border-[#141513]/[0.14];
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#ECE8DF] text-[#141513] font-sans antialiased;
+    caret-color: #14362B;
+  }
+
+  ::selection {
+    background-color: #14362B;
+    color: #F7F5F0;
+  }
+
+  /* Themed scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #E4DFD4;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #B8B2A4;
+    border: 2px solid #E4DFD4;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #14362B;
+  }
+
+  a,
+  button,
+  summary {
+    text-underline-offset: 4px;
   }
 }
 
 @layer components {
-  .secondary-heading {
-    @apply text-4xl max-md:leading-[1.6] font-bold text-gray-300 max-md:text-3xl max-sm:text-2xl mb-10 leading-[1.7];
+  .dossier-container {
+    @apply max-w-[1220px] mx-auto px-6 sm:px-10;
   }
 
-  .primary-heading {
-    @apply text-5xl max-md:text-4xl max-md:leading-relaxed leading-relaxed font-bold bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 bg-opacity-50;
+  .editorial-container {
+    @apply max-w-[1220px] mx-auto px-6 sm:px-10;
   }
 
-  .bg-img {
-    background-image: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.8) 0%,
-        rgba(0, 0, 0, 0) 25%
-      ),
-      linear-gradient(to right, rgb(0, 0, 0), rgba(0, 0, 0, 0.6)),
-      url('/bgImg.jpg');
-
-    background-size: cover;
-  }
-
-  .cta-gradient {
-    background: hsla(0, 0%, 5%, 1);
-
-    background: linear-gradient(
-      90deg,
-      hsla(0, 0%, 5%, 1) 0%,
-      hsla(0, 0%, 10%, 1) 50%,
-      hsla(0, 0%, 5%, 1) 100%
-    );
-
-    background: -moz-linear-gradient(
-      90deg,
-      hsla(0, 0%, 5%, 1) 0%,
-      hsla(0, 0%, 10%, 1) 50%,
-      hsla(0, 0%, 5%, 1) 100%
-    );
-
-    background: -webkit-linear-gradient(
-      90deg,
-      hsla(0, 0%, 5%, 1) 0%,
-      hsla(0, 0%, 10%, 1) 50%,
-      hsla(0, 0%, 5%, 1) 100%
-    );
-
-    filter: progid: DXImageTransform.Microsoft.gradient( startColorstr="#0d0d0d", endColorstr="#1a1a1a", GradientType=1 );
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-blue-600 via-green-500 inline-block to-indigo-400 text-transparent bg-clip-text;
-  }
-  .font-family {
-    font-family: 'Montserrat', sans-serif;
-  }
   .section-container {
-    max-width: 150rem;
-    margin: 0 auto;
+    @apply max-w-[1220px] mx-auto px-6 sm:px-10;
+  }
+
+  .display-h1 {
+    @apply font-display font-semibold text-[2.65rem] sm:text-6xl lg:text-[4.5rem] tracking-[-0.03em] leading-[1.04] text-[#141513];
+    text-wrap: balance;
+  }
+
+  .display-h2 {
+    @apply font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.09] text-[#141513];
+    text-wrap: balance;
+  }
+
+  .paper-sheet {
+    @apply rounded-xl bg-[#F7F5F0] border border-[#141513]/[0.14];
+  }
+
+  .tabular-data {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+/* Native accessible <details> accordion animation */
+details.faq-item > summary {
+  list-style: none;
 }
 
-@theme inline {
-  --animate-scroll: scroll var(--animation-duration, 40s)
-    var(--animation-direction, forwards) linear infinite;
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
 
-  @keyframes scroll {
-    to {
-      transform: translate(calc(-50% - 0.5rem));
-    }
+details.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.faq-item::details-content {
+    transition: block-size 0.25s ease-out, content-visibility 0.25s ease-out;
+    transition-behavior: allow-discrete;
   }
 }

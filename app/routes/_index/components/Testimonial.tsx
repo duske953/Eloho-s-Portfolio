@@ -1,36 +1,91 @@
-import { AnimatedTestimonials } from '~/components/ui/Testimonials';
+const leadTestimonial = {
+  quote:
+    'Kennedy built a hotel management system that changed how we run the hotel. Everything is now digital, with no more paper records or missing cash. I can monitor operations and approve reports from my phone, which has made management much easier.',
+  name: 'Emmanuel Oghounu',
+  role: 'Director, Rockhills Hotel',
+  src: '/testimonials/emma.jpg',
+};
+
+const supportingTestimonials = [
+  {
+    quote:
+      'Working with Eloho Kennedy was a smooth experience. He is reliable, takes initiative, and handles challenges calmly. Communication was clear throughout, and he genuinely cares about delivering a good outcome.',
+    name: 'Ksenia Vjazni',
+    role: 'Fractional COO & Business Architect',
+    src: '/testimonials/Ksenija.jpeg',
+  },
+  {
+    quote:
+      'Working with Kennedy made a clear difference. Our tracking tools were set up properly, and our online presence and conversion rate increased significantly. He is fast, clear in communication, and attentive from start to finish.',
+    name: 'Natalie Antoshchuk',
+    role: 'Founder, Banister-staff',
+    src: '/testimonials/Natalie.jpeg',
+  },
+  {
+    quote:
+      'Eloho was great to work with from start to finish. Communication was clear, and he brought all our ideas to life with patience and attention to detail. We could not have asked for a better developer for the job.',
+    name: 'Mariia Antoshchuk',
+    role: 'Head of HR',
+    src: '/testimonials/Mariia.jpeg',
+  },
+];
 
 export default function Testimonial() {
-  const testimonials = [
-    {
-      quote:
-        'Kennedy built a hotel management system that changed how we run the hotel. Everything is now digital — no more paper records or missing cash. I can monitor operations and approve reports from my phone, which has made management much easier.',
-      name: 'Emmanuel Oghounu',
-      designation: 'Director, Rockhills hotel',
-      src: '/testimonials/emma.jpg',
-    },
-    {
-      quote:
-        'Working with Eloho Kennedy was a smooth experience. He’s reliable, takes initiative, and handles challenges calmly. Communication was clear throughout, and he genuinely cares about delivering a good outcome.',
-      name: 'Ksenia Vjazni',
-      designation: 'Fractional COO & Business Architect',
-      src: '/testimonials/Ksenija.jpeg',
-    },
-    {
-      quote:
-        'Working with Kennedy made a clear difference. Our tracking tools were set up properly, and our online presence and conversion rate increased significantly. He’s fast, clear in communication, and attentive from start to finish a professional you can count on.',
-      name: 'Natalie Antoshchuk',
-      designation: 'Founder @ Banister-staff',
-      src: '/testimonials/Natalie.jpeg',
-    },
+  return (
+    <section className="bg-[#F7F5F0] py-20 sm:py-28 border-b border-[#141513]/[0.14]">
+      <div className="dossier-container space-y-14">
+        <div className="max-w-2xl">
+          <h2 className="display-h2">
+            What directors and founders say about the work.
+          </h2>
+        </div>
 
-    {
-      quote:
-        'Eloho was great to work with from start to finish. Communication was clear, and he brought all our ideas to life with patience and attention to detail. We couldn’t have asked for a better developer for the job.',
-      name: 'Mariia Antoshchuk',
-      designation: 'Head of HR',
-      src: '/testimonials/Mariia.jpeg',
-    },
-  ];
-  return <AnimatedTestimonials testimonials={testimonials} />;
+        {/* Featured lead testimonial (asymmetric scale break) */}
+        <figure className="pt-8 pb-10 border-t border-b border-[#141513]/[0.16] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <blockquote className="lg:col-span-9 font-display text-2xl sm:text-3xl text-[#141513] leading-[1.35] tracking-[-0.015em]">
+            &ldquo;{leadTestimonial.quote}&rdquo;
+          </blockquote>
+
+          <figcaption className="lg:col-span-3 flex items-center gap-3.5 lg:justify-end">
+            <img
+              src={leadTestimonial.src}
+              alt={leadTestimonial.name}
+              className="size-12 rounded-full object-cover border border-[#141513]/20 shrink-0"
+            />
+            <div>
+              <p className="text-sm font-semibold text-[#141513]">
+                {leadTestimonial.name}
+              </p>
+              <p className="text-xs text-[#4A4943]">{leadTestimonial.role}</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        {/* Three supporting testimonials in crisp hairline columns */}
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {supportingTestimonials.map((item) => (
+            <li key={item.name} className="flex flex-col justify-between gap-6">
+              <blockquote className="text-sm sm:text-base text-[#2E2D29] leading-relaxed">
+                &ldquo;{item.quote}&rdquo;
+              </blockquote>
+
+              <div className="flex items-center gap-3 pt-4 border-t border-[#141513]/[0.12]">
+                <img
+                  src={item.src}
+                  alt={item.name}
+                  className="size-10 rounded-full object-cover border border-[#141513]/15 shrink-0"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-[#141513]">
+                    {item.name}
+                  </p>
+                  <p className="text-xs text-[#4A4943]">{item.role}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }

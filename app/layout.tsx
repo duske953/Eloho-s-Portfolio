@@ -2,43 +2,62 @@ import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from 'next-themes';
 import './tailwind.css';
 import { GoogleTagManager } from '@next/third-parties/google';
-// import { CookieConsent } from 'react-cookie-consent';
-import clsx from 'clsx';
 import Footer from './components/Footer';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
 import { BottomNavBar } from './components/Navbar';
 import ClientProviders from './ClientProviders';
-import { Syne } from 'next/font/google';
+import {
+  Bricolage_Grotesque,
+  Public_Sans,
+  JetBrains_Mono,
+} from 'next/font/google';
 import NowPlaying from './components/NowPlaying';
 import Maintenance from './components/Maintenance';
 
-const syne = Syne({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['500', '600', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const publicSans = Public_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
   title:
-    'Eloho Kennedy | The cheapest website is the one built right the first time.',
+    'Eloho Kennedy | Building Internal Web Applications That Replace Manual Workflows',
   description:
-    'Professional websites built for business owners. Be found online, get more inquiries, and grow without the tech overwhelm. Start with Eloho today.',
+    'Software developer building internal web applications that replace manual workflows across HR onboarding, fleet administration, verification, and operational reporting.',
   keywords:
-    'web development for early stage startups, small business websites, local business web developer, International website builder, website builder Nigeria, Eloho web services, Eloho Kennedy, Who is Eloho Kennedy, Eloho Kennedy web developer Who is Eloho',
+    'Eloho Kennedy, Software Developer, Internal Web Applications, Business Systems Developer, Workflow Automation, Process Digitisation, Full Stack Developer',
   authors: [{ name: 'Eloho Kennedy' }],
   metadataBase: new URL('https://eloho.dev'),
   manifest: '/favicon/site.webmanifest',
   openGraph: {
-    title: 'The cheapest website is the one built right the first time.',
+    title:
+      'Eloho Kennedy | Building Internal Web Applications That Replace Manual Workflows',
     description:
-      'Professional websites built for business owners. Be found online, get more inquiries, and grow without the tech overwhelm.',
+      'Software developer building internal web applications that replace manual workflows across HR, fleet management, verification, and operational reporting.',
     siteName: 'eloho.dev',
     images: [
       {
         url: '/Eloho-OG.png',
         width: 1200,
         height: 630,
-        alt: 'Eloho Kennedy Portfolio',
+        alt: 'Eloho Kennedy - Business Systems Developer',
       },
     ],
     locale: 'en_US',
@@ -46,11 +65,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Eloho Kennedy | Professional Web Developer',
+    title: 'Eloho Kennedy | Business Systems Developer',
     description:
-      'I build websites that help small businesses look professional and get more inquiries.',
-    images: ['/landing-page.png'],
-    creator: '@elohokennedy', // Replace with your actual Twitter handle
+      'Building internal web applications that replace manual workflows.',
+    images: ['/Eloho-OG.png'],
+    creator: '@elohokennedy',
   },
 };
 
@@ -65,35 +84,31 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${publicSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <GoogleTagManager gtmId="GTM-5W8WTZ8S" />
         <meta name="apple-mobile-web-app-title" content="Eloho Kennedy" />
       </head>
-      <body className={syne.className}>
+      <body className="font-sans bg-[#ECE8DF] text-[#141513] min-h-screen flex flex-col">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
         >
           {process.env.TYPE === 'MAINTENANCE' ? (
             <Maintenance />
           ) : (
             <ClientProviders>
-              {children}
-              {/* <CookieConsent
-              buttonStyle={{
-                backgroundColor: '#1D4ED8',
-                color: '#fff',
-              }}
-            >
-              This website uses cookies to enhance the user experience.
-            </CookieConsent> */}
+              <div className="flex-1">{children}</div>
               <ToastContainer
-                bodyClassName={`font-medium sm:text-sm font-family ${syne.className}`}
+                bodyClassName="font-sans text-sm"
                 autoClose={5000}
                 hideProgressBar={true}
-                theme="dark"
+                theme="light"
               />
               <NowPlaying />
               <Footer />

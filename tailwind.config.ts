@@ -8,24 +8,25 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
-      animation: {
-        scroll:
-          'scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite',
-      },
-
-      keyframes: {
-        scroll: {
-          to: {
-            transform: 'translate(calc(-50% - 0.5rem))',
-          },
-        },
-      },
       colors: {
+        putty: '#ECE8DF',
+        paper: '#F7F5F0',
+        folder: '#DFD9CC',
+        ledger: '#14362B',
+        'ledger-deep': '#0E281F',
+        ink: '#141513',
+        'ink-muted': '#4A4943',
+        stamp: '#B54422',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -59,23 +60,8 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))',
-        },
       },
     },
-    // screens: {
-    //   '2xl': { max: '1535px' },
-    //   xl: { max: '1279px' },
-    //   lg: { max: '1023px' },
-    //   md: { max: '800px' },
-    //   sm: { max: '639px' },
-    //   xs: { max: '500px' },
-    // },
   },
   plugins: [require('tailwindcss-animate')],
 } satisfies Config;

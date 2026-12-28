@@ -25,13 +25,13 @@ export default function NowPlaying() {
           const json = await res.json();
           setData(json);
         }
-      } catch (e) {
-        console.error('Error fetching now playing', e);
+      } catch {
+        // Ignore network errors silently
       }
     };
 
     fetchNowPlaying();
-    const interval = setInterval(fetchNowPlaying, 30000); // refresh every 30s
+    const interval = setInterval(fetchNowPlaying, 30000);
     return () => clearInterval(interval);
   }, []);
 
@@ -39,54 +39,36 @@ export default function NowPlaying() {
     <AnimatePresence>
       {data?.isPlaying && (
         <motion.div
-          initial={{ x: -100, opacity: 0 }}
+          initial={{ x: -40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          exit={{ x: -100, opacity: 0 }}
-          className="fixed bottom-6 left-6 z-[200] group"
+          exit={{ x: -40, opacity: 0 }}
+          className="fixed bottom-6 left-6 z-40 hidden md:block"
         >
           <a
             href={data.songUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 bg-black/40 backdrop-blur-xl border border-white/10 p-2 pr-5 rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:bg-black/60 transition-all duration-300 hover:border-blue-600/30 group/link"
+            className="flex items-center gap-3 bg-[#F7F5F0] border border-[#141513]/[0.16] p-2 pr-4 rounded-full hover:border-[#14362B] transition-colors"
           >
-            <div className="relative size-10 overflow-hidden rounded-full border border-white/5 ring-1 ring-white/10">
+            <div className="relative size-9 overflow-hidden rounded-full border border-[#141513]/15 shrink-0">
               <img
                 src={data.albumImageUrl}
-                alt={data.album}
-                className="size-full object-cover animate-[spin_12s_linear_infinite]"
+                alt={data.album || 'Album cover'}
+                className="size-full object-cover"
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-[1px]">
-                <SiSpotify className="text-[#1DB954] size-4 drop-shadow-[0_0_8px_rgba(29,185,84,0.5)]" />
-              </div>
             </div>
 
             <div className="flex flex-col min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold text-blue-500 uppercase tracking-widest">
-                  {data.type === 'episode'
-                    ? 'Listening to Podcast'
-                    : 'Now Playing'}
+              <div className="flex items-center gap-1.5">
+                <SiSpotify className="text-[#14362B] size-3" aria-hidden="true" />
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#14362B]">
+                  {data.type === 'episode' ? 'Listening' : 'Now Playing'}
                 </span>
-                <div className="flex gap-0.5 items-end h-2">
-                  {[1, 2, 3].map((i) => (
-                    <motion.div
-                      key={i}
-                      animate={{ height: [2, 8, 2] }}
-                      transition={{
-                        repeat: Infinity,
-                        duration: 0.6 + i * 0.2,
-                        ease: 'easeInOut',
-                      }}
-                      className="w-0.5 bg-blue-500 rounded-full"
-                    />
-                  ))}
-                </div>
               </div>
-              <h3 className="text-xs font-bold text-white truncate max-w-[140px] group-hover/link:text-blue-400 transition-colors">
+              <p className="text-xs font-medium text-[#141513] truncate max-w-[140px]">
                 {data.title}
-              </h3>
-              <p className="text-[10px] text-neutral-400 truncate max-w-[140px]">
+              </p>
+              <p className="text-[11px] text-[#5A5850] truncate max-w-[140px]">
                 {data.artist}
               </p>
             </div>
