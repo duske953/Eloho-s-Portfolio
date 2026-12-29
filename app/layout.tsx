@@ -59,7 +59,6 @@ export const metadata: Metadata = {
     title: 'Eloho Kennedy | Building Internal Web Applications',
     description:
       'Software developer building internal web applications that replace manual workflows.',
-    creator: '@elohokennedy',
   },
 };
 
@@ -68,11 +67,23 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'Person',
+      '@id': 'https://eloho.dev/#person',
       name: 'Eloho Kennedy',
+      alternateName: 'eloho.dev',
       url: 'https://eloho.dev',
+      mainEntityOfPage: {
+        '@id': 'https://eloho.dev/#webpage',
+      },
+      image: 'https://eloho.dev/Eloho-OG.png',
       jobTitle: 'Software Developer',
       description:
         'Software developer building internal web applications that replace manual workflows.',
+      knowsAbout: [
+        'Internal Web Applications',
+        'Manual Workflow Replacement',
+        'Full Stack Web Development',
+        'Operations Dashboards',
+      ],
       worksFor: {
         '@type': 'Organization',
         name: 'Gopsal Global Limited',
@@ -88,8 +99,28 @@ const structuredData = {
     },
     {
       '@type': 'WebSite',
+      '@id': 'https://eloho.dev/#website',
       name: 'Eloho Kennedy',
+      alternateName: 'eloho.dev',
       url: 'https://eloho.dev',
+      publisher: {
+        '@id': 'https://eloho.dev/#person',
+      },
+      about: {
+        '@id': 'https://eloho.dev/#person',
+      },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': 'https://eloho.dev/#webpage',
+      url: 'https://eloho.dev',
+      name: 'Eloho Kennedy | Building Internal Web Applications',
+      isPartOf: {
+        '@id': 'https://eloho.dev/#website',
+      },
+      mainEntity: {
+        '@id': 'https://eloho.dev/#person',
+      },
     },
   ],
 };
