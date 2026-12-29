@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './routes/_index/components/Hero';
 import ProblemsSolved from './routes/_index/components/ProblemsSolved';
+import WorkflowStage from './routes/_index/components/WorkflowStage';
 import HowIHelp from './routes/_index/components/HowIHelp';
 import SystemsShowcase from './routes/_index/components/SystemsShowcase';
 import Approach from './routes/_index/components/Approach';
@@ -15,9 +16,10 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="top">
         <Hero />
         <ProblemsSolved />
+        <WorkflowStage />
         <HowIHelp />
         <SystemsShowcase />
         <Approach />
@@ -31,11 +33,11 @@ export default function Home() {
         >
           <ContactModal
             btnText="Send a Message"
-            className="bg-[#ECE8DF] hover:bg-[#F7F5F0] text-[#141513] rounded-lg px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
+            className="bg-[#FCFBFA] hover:bg-white text-[#141513] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
           />
           <Link
             href="/about-me"
-            className="inline-flex items-center justify-center rounded-lg border border-[#F7F5F0]/35 bg-transparent hover:bg-[#F7F5F0]/10 px-5 py-3 text-sm font-medium text-[#F7F5F0] transition-colors"
+            className="inline-flex items-center justify-center rounded-full border border-[#FCFBFA]/35 bg-transparent hover:bg-[#FCFBFA]/10 px-5 py-3 text-sm font-medium text-[#FCFBFA] transition-colors"
           >
             Read My Background
           </Link>

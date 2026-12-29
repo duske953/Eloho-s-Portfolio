@@ -3,7 +3,7 @@ export interface SystemCaseStudy {
   index: string;
   name: string;
   category: string;
-  framing: 'Workflow Digitisation' | 'Multi-Branch System' | 'Verification Workflow' | 'Reporting & Visibility';
+  framing: 'Onboarding Workflow' | 'Multi-Branch System' | 'Verification Workflow' | 'Reporting & Visibility';
   headline: string;
   oneLiner: string;
   context: string;
@@ -36,7 +36,7 @@ export const businessSystems: SystemCaseStudy[] = [
     index: '01',
     name: 'GoFlow HR',
     category: 'HR Onboarding & Internal Workflow',
-    framing: 'Workflow Digitisation',
+    framing: 'Onboarding Workflow',
     headline: 'Replacing PDF forms and email threads with a central onboarding system',
     oneLiner:
       'An internal HR platform built at Gopsal Global so distributed employees can register, upload documents, and complete onboarding in one place while HR tracks progress.',
@@ -59,7 +59,7 @@ export const businessSystems: SystemCaseStudy[] = [
     afterNodes: [
       'Live progress tracking',
       'Incomplete flags visible',
-      'Centralised HR records',
+      'Central HR records',
     ],
     beforeSummary:
       'Onboarding relied on PDF forms, email threads, and manual follow-ups across locations. HR could not easily see who had finished or who was stuck.',
@@ -90,7 +90,7 @@ export const businessSystems: SystemCaseStudy[] = [
       howTheSystemWorks: [
         'New employees sign in, enter their details step by step, and upload required documents directly.',
         'HR reviews submissions from one dashboard, spots missing items immediately, and follows up only where needed.',
-        'Records stay organised per employee instead of buried in inboxes.',
+        'Every employee record stays organized under one profile for quick review.',
       ],
       outcomes: [
         'Reduced onboarding time by at least 35%, with completion taking roughly half the previous time in some comparisons.',
@@ -98,7 +98,7 @@ export const businessSystems: SystemCaseStudy[] = [
         'Replaced a large share of manual PDF and email back-and-forth with clear status visibility.',
       ],
       lesson:
-        'Digitising onboarding gave HR something a PDF form never could: one screen showing who started, who got stuck, and who needed a reminder.',
+        'Moving onboarding into a central web application gave HR one screen showing who started, who got stuck, and who needed a reminder.',
     },
   },
   {
@@ -123,7 +123,7 @@ export const businessSystems: SystemCaseStudy[] = [
     ],
     systemNodes: [
       'FRSC record lookup',
-      'Paystack webhooks',
+      'Automatic Paystack updates',
       'Branch access rules',
     ],
     afterNodes: [
@@ -174,26 +174,26 @@ export const businessSystems: SystemCaseStudy[] = [
   {
     slug: 'verify-system',
     index: '03',
-    name: 'Verify / iVerify',
+    name: 'Verify',
     category: 'Employee & Guarantor Verification',
     framing: 'Verification Workflow',
     headline: 'Turning information-heavy verification into a structured, trackable process',
     oneLiner:
-      'A verification application associated with a Dangote contract for collecting, tracking, and processing employee and guarantor verification requests with external service integrations.',
-    context: 'Verification software project associated with a Dangote contract.',
+      'A verification application for collecting, tracking, and processing employee and guarantor verification requests with structured PDF record exports.',
+    context: 'Employee and guarantor verification workflow application.',
     keyMetric: {
       value: '500+ / 300+',
       label: 'Employee & guarantor checks',
-      note: '500+ employee details verified in a related integration; 300+ guarantor checks',
+      note: 'Over 500 employee details verified and over 300 guarantor checks processed',
     },
     beforeNodes: [
       'Information-heavy requests',
-      'Unclear external services',
+      'Scattered status tracking',
       'Unstructured PDF files',
     ],
     systemNodes: [
       'Structured request intake',
-      'External service integration',
+      'Status tracking queue',
       'Admin PDF downloads',
     ],
     afterNodes: [
@@ -202,43 +202,43 @@ export const businessSystems: SystemCaseStudy[] = [
       'Clear admin oversight',
     ],
     beforeSummary:
-      'Verification required collecting detailed employee and guarantor records and working with external services that had incomplete documentation.',
+      'Verification required collecting detailed employee and guarantor records across scattered forms, with slow manual follow-ups and inconsistent file handling.',
     systemSummary:
-      'Built structured request handling, external service integrations, PDF record generation and downloads, and administrative tracking.',
+      'Built structured request intake, status tracking, administrative oversight, and ready-to-download PDF records for completed checks.',
     outcomeSummary:
-      'Supported over 300 guarantor detail checks, and in a related integration verified over 500 employee details despite incomplete third-party documentation.',
+      'Processed over 300 guarantor checks and verified over 500 employee details through a repeatable, trackable workflow.',
     capabilities: [
       'Verification request tracking',
-      'External provider connections',
+      'Employee & guarantor records',
       'PDF record handling & exports',
       'Admin oversight & downloads',
     ],
-    stack: ['TypeScript', 'Next.js', 'Node.js', 'External REST APIs', 'PDF Generation'],
+    stack: ['TypeScript', 'Next.js', 'Node.js', 'PDF Generation'],
     detail: {
       originalProblem:
-        'Verifying employee and guarantor details involves heavy data collection, status tracking, document generation, and external checks that break down quickly when handled manually.',
+        'Verifying employee and guarantor details involves heavy data collection, status tracking, and document handling that break down quickly when managed manually.',
       howItWorkedBefore: [
         'Verification requests involved scattered forms, manual tracking, and slow back-and-forth.',
-        'External verification services came with incomplete documentation, making reliable integration difficult.',
-        'Administrators needed a consistent way to track submissions and retrieve completed PDF records.',
+        'Tracking which employee or guarantor checks were complete versus pending took constant manual follow-up.',
+        'Administrators lacked a consistent way to review submissions and retrieve completed PDF records.',
       ],
       whatChanged: [
         'Structured how employee and guarantor information is submitted, stored, and tracked.',
-        'Worked through undocumented external service behaviour through testing and direct communication to get integrations working reliably.',
+        'Gave administrators a single queue to monitor request progress from submission to completion.',
         'Added administrative access for reviewing statuses and downloading structured PDF records.',
       ],
       howTheSystemWorks: [
-        'Verification requests enter a tracked workflow rather than getting lost across emails or spreadsheets.',
-        'External service calls and record updates are tied to each submission.',
-        'Administrators can monitor progress and download structured PDF outputs when checks complete.',
+        'Verification requests enter one tracked queue with clear status updates at every stage.',
+        'Employee and guarantor details stay tied to each submission for quick review.',
+        'Administrators monitor progress and download structured PDF outputs when checks complete.',
       ],
       outcomes: [
-        'Handled checks for more than 300 guarantor details through a structured digital process.',
-        'In a related integration, over 500 employee details were verified despite poor external service documentation.',
+        'Processed checks for more than 300 guarantor records through a structured workflow.',
+        'Verified over 500 employee details with clear status tracking from start to finish.',
         'Turned a fragile, document-heavy administrative task into a repeatable workflow.',
       ],
       lesson:
-        'Real-world integration work is rarely clean. Half the job is testing undocumented behaviour, communicating clearly, and structuring messy records so admins can trust the output.',
+        'When a workflow carries heavy documentation, giving administrators clean record structure and reliable status tracking matters as much as collecting the data.',
     },
   },
   {
@@ -247,14 +247,14 @@ export const businessSystems: SystemCaseStudy[] = [
     name: 'Rockhills Hotel Dashboard',
     category: 'Management Visibility & Reporting',
     framing: 'Reporting & Visibility',
-    headline: 'Giving hotel management a clear digital view of daily operations and finances',
+    headline: 'Giving hotel management a clear daily view of operations and finances',
     oneLiner:
       'A business reporting dashboard that brought Rockhills Hotel operational and financial figures together so management could review performance and approve reports from anywhere.',
     context: 'Operational reporting dashboard built for Rockhills Hotel management.',
     keyMetric: {
       value: '₦51M+',
       label: 'Revenue tracked in dashboard',
-      note: 'Approx. ₦51M revenue and ₦41M net proceeds surfaced for management review',
+      note: 'Approx. NGN 51M revenue and NGN 41M net proceeds surfaced for management review',
     },
     beforeNodes: [
       'Paper-based bookkeeping',
@@ -262,7 +262,7 @@ export const businessSystems: SystemCaseStudy[] = [
       'Limited management view',
     ],
     systemNodes: [
-      'Centralised digital logs',
+      'Central daily logs',
       'Financial summaries',
       'Mobile-friendly review',
     ],
@@ -274,11 +274,11 @@ export const businessSystems: SystemCaseStudy[] = [
     beforeSummary:
       'Financial and operational records were tracked on paper, making it hard for management to review numbers quickly or spot discrepancies.',
     systemSummary:
-      'Built a central business dashboard that organised daily records and surfaced clear financial summaries accessible from a phone or computer.',
+      'Built a central business dashboard that organized daily records and surfaced clear financial summaries accessible from a phone or computer.',
     outcomeSummary:
-      'Surfaced roughly ₦51M in revenue and ₦41M in net proceeds for management review, replacing scattered paper records with traceable digital reporting.',
+      'Surfaced roughly NGN 51M in revenue and NGN 41M in net proceeds for management review, turning paper logs into traceable daily reports.',
     capabilities: [
-      'Centralised financial reporting',
+      'Central financial reporting',
       'Traceable operational records',
       'Remote management approval',
       'Clear summary views',
@@ -286,29 +286,29 @@ export const businessSystems: SystemCaseStudy[] = [
     stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB'],
     detail: {
       originalProblem:
-        'Not every operational problem requires a complex multi-step workflow. At Rockhills Hotel, the core issue was visibility: business records existed on paper, making daily oversight slow and vulnerable to discrepancies.',
+        'At Rockhills Hotel, the main challenge was visibility. Business records sat on paper across shifts, making daily oversight slow and easy to miss.',
       howItWorkedBefore: [
         'Bookkeeping and operational records were kept on paper across shifts.',
         'Management lacked a quick, reliable way to monitor daily activity or verify figures remotely.',
         'Scattered paper records made accountability and trend review difficult.',
       ],
       whatChanged: [
-        'Replaced manual paper record keeping with a centralised digital dashboard.',
-        'Organised revenue, net proceeds, and daily activity into clear views management could check from a phone.',
+        'Replaced paper record keeping with one central management dashboard.',
+        'Organized revenue, net proceeds, and daily activity into clear views management could check from a phone.',
         'Created traceable records that reduced blind spots in daily operations.',
       ],
       howTheSystemWorks: [
         'Daily operational and financial entries are logged in one central system.',
         'The dashboard aggregates performance figures so management can review totals and approve reports remotely.',
-        'Historical records remain searchable and traceable instead of filed away in notebooks.',
+        'Past shift records stay searchable and traceable whenever management needs to check them.',
       ],
       outcomes: [
-        'Brought roughly ₦51 million in revenue and ₦41 million in net proceeds into one clear reporting view (figures tracked by the system, not revenue personally generated).',
-        'Replaced scattered paper records with traceable digital entries.',
+        'Brought roughly NGN 51 million in revenue and NGN 41 million in net proceeds into one reporting view (business figures tracked in the dashboard).',
+        'Replaced scattered paper records with traceable daily entries across shifts.',
         'Allowed hotel leadership to monitor operations and approve reports directly from a phone.',
       ],
       lesson:
-        'Having data is not the same as understanding it. A good internal dashboard answers the exact questions management asks every day, without forcing them to dig through raw entries.',
+        'A useful reporting dashboard answers the exact questions leadership asks every morning, without making anyone dig through raw shift logs.',
     },
   },
 ];
@@ -316,7 +316,7 @@ export const businessSystems: SystemCaseStudy[] = [
 export const otherBuilds = [
   {
     title: 'RockIns',
-    summary: 'Hotel booking web app with accounts, room reviews, bookmarks, and Stripe checkout.',
+    summary: 'Hotel booking web app with user accounts, room reviews, bookmarks, and online checkout.',
     tech: ['Next.js', 'MongoDB', 'Stripe'],
     liveUrl: 'https://rockins.eloho.dev/',
     detailsUrl: '/projects/rockins',

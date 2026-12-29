@@ -6,14 +6,14 @@ export default function OtherBuilds() {
   return (
     <section
       id="other-builds"
-      className="bg-[#ECE8DF] py-10 border-b border-[#141513]/[0.14] scroll-mt-16"
+      className="section-rails bg-[#F5F4F0] py-10 border-b border-[#141513]/[0.12] scroll-mt-16"
     >
       <div className="dossier-container">
         <details className="faq-item group">
-          <summary className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer py-2 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14362B] rounded">
+          <summary className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer py-2 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded">
             <div className="flex items-center gap-2.5">
               <ChevronRight
-                className="size-4 text-[#14362B] shrink-0 transition-transform duration-200 group-open:rotate-90"
+                className="size-4 text-brand shrink-0 transition-transform duration-200 group-open:rotate-90"
                 aria-hidden="true"
               />
               <span className="text-sm sm:text-base font-semibold text-[#141513]">
@@ -44,7 +44,7 @@ export default function OtherBuilds() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#14362B] hover:text-[#0E281F] underline"
+                    className="inline-flex items-center gap-1 text-brand hover:text-brand-deep underline"
                   >
                     Live
                     <ExternalLink className="size-3" aria-hidden="true" />

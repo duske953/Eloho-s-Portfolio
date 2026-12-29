@@ -1,17 +1,18 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import ContactModal from '~/components/ContactModal';
+import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
 
 const capabilities = [
   {
     title: 'Move manual handoffs into one clear workflow',
     outcome:
-      'Your team submits requests, shares files, and moves work forward in one place. Everyone sees their next step, and managers spot what is complete, what is waiting, and who needs a follow-up.',
+      'Your team submits requests and files in one place. Everyone sees their next step, and managers know immediately what is done and what is waiting.',
     proofLabel: 'GoFlow HR · 35%+ faster onboarding',
     proofHref: '/systems/goflow-hr',
   },
   {
-    title: 'Keep your whole team on one live record',
+    title: 'Keep your whole team on one shared record',
     outcome:
       'Everyone works from the same up-to-date information under clear role permissions. You stop reconciling conflicting spreadsheets or asking three people for the latest numbers.',
     proofLabel: 'Gopsal Fleet · 3 cities on one system',
@@ -21,7 +22,7 @@ const capabilities = [
     title: 'Automate repetitive checks and connect outside services',
     outcome:
       'Routine confirmations, record lookups, and standard document generation run automatically inside your workflow. Your staff focus on decisions that need human judgment.',
-    proofLabel: 'Verify / iVerify · 500+ & 300+ checks',
+    proofLabel: 'Verify · 500+ & 300+ checks',
     proofHref: '/systems/verify-system',
   },
   {
@@ -37,24 +38,26 @@ export default function HowIHelp() {
   return (
     <section
       id="how-i-help"
-      className="bg-[#ECE8DF] py-20 sm:py-28 border-b border-[#141513]/[0.14] scroll-mt-16"
+      className="relative section-rails bg-[#FCFBFA] py-20 sm:py-28 border-b border-[#141513]/[0.12] scroll-mt-16"
     >
       <div className="dossier-container space-y-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
-            <h2 className="display-h2">How I can help your team.</h2>
+            <h2 className="display-h2">
+              How I can help <span className="text-[#646159]">your team.</span>
+            </h2>
           </div>
           <p className="lg:col-span-5 text-base text-[#4A4943] leading-relaxed">
-            I help teams replace slow manual work with one internal web
-            application built around how their people operate. Each row below
-            links to a live example.
+            I turn repetitive, error-prone manual work into internal software
+            your staff can pick up quickly, so daily operations run faster with
+            fewer mistakes.
           </p>
-        </div>
+        </Reveal>
 
         {/* Full-width specification ledger (no 2x2 icon-card grid) */}
-        <ul className="divide-y divide-[#141513]/[0.16] border-t border-b border-[#141513]/[0.16]">
+        <RevealList className="divide-y divide-[#141513]/[0.16] border-t border-b border-[#141513]/[0.16]">
           {capabilities.map((item) => (
-            <li
+            <RevealItem
               key={item.title}
               className="py-7 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
             >
@@ -69,7 +72,7 @@ export default function HowIHelp() {
               <div className="lg:col-span-3 lg:text-right pt-1">
                 <Link
                   href={item.proofHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14362B] hover:text-[#0E281F] underline decoration-[#14362B]/40 hover:decoration-[#14362B] transition-colors group"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:text-brand-deep underline decoration-brand/40 hover:decoration-brand transition-colors group"
                 >
                   <span>{item.proofLabel}</span>
                   <ArrowUpRight
@@ -78,29 +81,29 @@ export default function HowIHelp() {
                   />
                 </Link>
               </div>
-            </li>
+            </RevealItem>
           ))}
-        </ul>
+        </RevealList>
 
         {/* Two-tone structural split for the two visitor paths */}
-        <div className="grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden border border-[#141513]/[0.16]">
-          <div className="bg-[#F7F5F0] p-8 sm:p-10 flex flex-col justify-between gap-8">
+        <Reveal className="grid grid-cols-1 md:grid-cols-2 rounded-[22px] overflow-hidden border border-[#141513]/[0.12] workflow-card">
+          <div className="bg-[#F5F4F0] p-8 sm:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-4">
               <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#141513] leading-tight">
                 For hiring and product teams
               </h3>
               <p className="text-sm sm:text-base text-[#4A4943] leading-relaxed">
-                You get a developer who can talk directly with non-technical
-                staff, map how a manual process works today, set up clear
-                permissions and connected services, and support live users after
-                rollout.
+                You get a developer who can sit directly with non-technical
+                staff and untangle a messy workflow without a detailed brief up
+                front. I stay accountable from discovery through rollout as your
+                team adopts it.
               </p>
             </div>
             <div>
               <Link
                 href="/Eloho Kennedy's resume.pdf"
                 target="_blank"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#14362B] hover:text-[#0E281F] underline decoration-[#14362B]/40 hover:decoration-[#14362B]"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-deep underline decoration-brand/40 hover:decoration-brand"
               >
                 View Resume (PDF)
                 <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -108,12 +111,12 @@ export default function HowIHelp() {
             </div>
           </div>
 
-          <div className="bg-[#14362B] text-[#F7F5F0] p-8 sm:p-10 flex flex-col justify-between gap-8">
+          <div className="bg-brand text-[#F7F5F0] p-8 sm:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-4">
               <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#F7F5F0] leading-tight">
                 For founders and operations leads
               </h3>
-              <p className="text-sm sm:text-base text-[#C9D6CE] leading-relaxed">
+              <p className="text-sm sm:text-base text-brand-on-dark leading-relaxed">
                 Bring the spreadsheets, paper logs, or manual tracking slowing
                 your business down. I map how the work moves today, build a web
                 application your staff can use with minimal training, and stay
@@ -132,8 +135,9 @@ export default function HowIHelp() {
               />
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
+      <RailTicks />
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
+
 const leadTestimonial = {
   quote:
     'Kennedy built a hotel management system that changed how we run the hotel. Everything is now digital, with no more paper records or missing cash. I can monitor operations and approve reports from my phone, which has made management much easier.',
@@ -32,39 +34,48 @@ const supportingTestimonials = [
 
 export default function Testimonial() {
   return (
-    <section className="bg-[#F7F5F0] py-20 sm:py-28 border-b border-[#141513]/[0.14]">
+    <section
+      id="testimonials"
+      className="relative section-rails bg-[#FCFBFA] py-20 sm:py-28 border-b border-[#141513]/[0.12] scroll-mt-24"
+    >
       <div className="dossier-container space-y-14">
         <div className="max-w-2xl">
           <h2 className="display-h2">
-            What directors and founders say about the work.
+            What directors and founders{' '}
+            <span className="text-[#646159]">say about the work.</span>
           </h2>
         </div>
 
         {/* Featured lead testimonial (asymmetric scale break) */}
-        <figure className="pt-8 pb-10 border-t border-b border-[#141513]/[0.16] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <blockquote className="lg:col-span-9 font-display text-2xl sm:text-3xl text-[#141513] leading-[1.35] tracking-[-0.015em]">
-            &ldquo;{leadTestimonial.quote}&rdquo;
-          </blockquote>
+        <Reveal>
+          <figure className="pt-8 pb-10 border-t border-b border-[#141513]/[0.16] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <blockquote className="lg:col-span-9 font-display text-2xl sm:text-3xl text-[#141513] leading-[1.35] tracking-[-0.015em]">
+              &ldquo;{leadTestimonial.quote}&rdquo;
+            </blockquote>
 
-          <figcaption className="lg:col-span-3 flex items-center gap-3.5 lg:justify-end">
-            <img
-              src={leadTestimonial.src}
-              alt={leadTestimonial.name}
-              className="size-12 rounded-full object-cover border border-[#141513]/20 shrink-0"
-            />
-            <div>
-              <p className="text-sm font-semibold text-[#141513]">
-                {leadTestimonial.name}
-              </p>
-              <p className="text-xs text-[#4A4943]">{leadTestimonial.role}</p>
-            </div>
-          </figcaption>
-        </figure>
+            <figcaption className="lg:col-span-3 flex items-center gap-3.5 lg:justify-end">
+              <img
+                src={leadTestimonial.src}
+                alt={leadTestimonial.name}
+                className="size-12 rounded-full object-cover border border-[#141513]/20 shrink-0"
+              />
+              <div>
+                <p className="text-sm font-semibold text-[#141513]">
+                  {leadTestimonial.name}
+                </p>
+                <p className="text-xs text-[#4A4943]">{leadTestimonial.role}</p>
+              </div>
+            </figcaption>
+          </figure>
+        </Reveal>
 
         {/* Three supporting testimonials in crisp hairline columns */}
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <RevealList className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {supportingTestimonials.map((item) => (
-            <li key={item.name} className="flex flex-col justify-between gap-6">
+            <RevealItem
+              key={item.name}
+              className="flex flex-col justify-between gap-6"
+            >
               <blockquote className="text-sm sm:text-base text-[#2E2D29] leading-relaxed">
                 &ldquo;{item.quote}&rdquo;
               </blockquote>
@@ -82,10 +93,11 @@ export default function Testimonial() {
                   <p className="text-xs text-[#4A4943]">{item.role}</p>
                 </div>
               </div>
-            </li>
+            </RevealItem>
           ))}
-        </ul>
+        </RevealList>
       </div>
+      <RailTicks />
     </section>
   );
 }

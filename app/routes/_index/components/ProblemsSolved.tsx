@@ -1,55 +1,137 @@
+'use client';
+
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Check } from 'lucide-react';
+import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
+import { cn } from '~/lib/utils';
+
 const bottlenecks = [
   {
     title: 'Work stalls in inboxes and chat threads',
     description:
-      'Staff send forms, approvals, and files over email or messaging apps. Managers spend hours digging through threads to see who started, what is missing, and who needs a reminder.',
+      'Requests and files bounce between email and chat messages. When something stalls, a manager has to scroll back through old threads to figure out what is missing and who is holding it up.',
+    beforeBadge: 'Manual · Inbox',
+    afterBadge: 'One queue',
   },
   {
     title: 'Different people keep separate copies of the same work',
     description:
-      'Each person or department tracks daily operations in their own spreadsheet. That leads to duplicate typing and numbers that stop matching.',
+      'Two people update different copies of the same spreadsheet. By the end of the week, staff are re-typing entries by hand and sorting out which version has the right numbers.',
+    beforeBadge: 'Separate copies',
+    afterBadge: 'Shared record',
   },
   {
     title: 'Staff repeat the same manual checks every day',
     description:
       'Your team verifies details by hand, copies information from one file into another, and chases incomplete submissions one message at a time.',
+    beforeBadge: 'Manual checks',
+    afterBadge: 'Automated check',
   },
   {
     title: 'Leadership waits for numbers that already exist',
     description:
-      'Daily sales, open work, and approvals sit on paper or across separate folders. Reviewing how the business is doing takes hours when it should take minutes.',
+      'The daily figures already exist on paper or across separate folders, yet getting a straight answer still means waiting for someone to pull a manual summary together.',
+    beforeBadge: 'Delayed figures',
+    afterBadge: 'Live view',
   },
 ];
 
 export default function ProblemsSolved() {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [pinned, setPinned] = useState<Record<number, boolean>>({});
+
   return (
-    <section className="bg-[#F7F5F0] py-20 sm:py-28 border-b border-[#141513]/[0.14]">
+    <section className="relative section-rails bg-[#FCFBFA] py-20 sm:py-28 border-b border-[#141513]/[0.12]">
       <div className="dossier-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+          <Reveal className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <h2 className="display-h2">
-              When your operations outgrow spreadsheets and email.
+              When your operations outgrow{' '}
+              <span className="text-[#646159]">spreadsheets and email.</span>
             </h2>
             <p className="text-base text-[#4A4943] leading-[1.65]">
               Manual tools work early on. Once your team or daily volume grows,
               those same habits slow every handoff down.
             </p>
-          </div>
+          </Reveal>
 
-          <ul className="lg:col-span-7 divide-y divide-[#141513]/[0.14] border-t border-b border-[#141513]/[0.14]">
-            {bottlenecks.map((item) => (
-              <li key={item.title} className="py-6 sm:py-7 space-y-2">
-                <h3 className="font-display font-semibold text-xl text-[#141513]">
-                  {item.title}
-                </h3>
-                <p className="text-sm sm:text-base text-[#4A4943] leading-relaxed max-w-2xl">
-                  {item.description}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <RevealList className="lg:col-span-7 divide-y divide-[#141513]/[0.12] border-t border-b border-[#141513]/[0.12]">
+            {bottlenecks.map((item, idx) => {
+              const isResolved = hoveredIndex === idx || Boolean(pinned[idx]);
+              return (
+                <RevealItem key={item.title} className="py-6 sm:py-7">
+                  <div
+                    onMouseEnter={() => setHoveredIndex(idx)}
+                    onMouseLeave={() => setHoveredIndex(null)}
+                    onClick={() =>
+                      setPinned((prev) => ({ ...prev, [idx]: !prev[idx] }))
+                    }
+                    className="space-y-2 cursor-pointer group"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <h3 className="font-display font-semibold text-xl text-[#141513] leading-snug">
+                        {item.title}
+                      </h3>
+
+                      <button
+                        type="button"
+                        aria-pressed={isResolved}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setPinned((prev) => ({ ...prev, [idx]: !prev[idx] }));
+                        }}
+                        className={cn(
+                          'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-colors duration-200 shrink-0 min-w-[126px] justify-center',
+                          isResolved
+                            ? 'bg-brand-tint border-brand/25 text-brand'
+                            : 'bg-[#FBF0EC] border-[#B54422]/20 text-[#9B3618]',
+                        )}
+                      >
+                        <AnimatePresence mode="wait" initial={false}>
+                          {isResolved ? (
+                            <motion.span
+                              key="resolved"
+                              initial={{ opacity: 0, y: 3 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -3 }}
+                              transition={{ duration: 0.14 }}
+                              className="inline-flex items-center gap-1"
+                            >
+                              <Check className="size-3" aria-hidden="true" />
+                              <span>{item.afterBadge}</span>
+                            </motion.span>
+                          ) : (
+                            <motion.span
+                              key="manual"
+                              initial={{ opacity: 0, y: 3 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -3 }}
+                              transition={{ duration: 0.14 }}
+                              className="inline-flex items-center gap-1.5"
+                            >
+                              <span
+                                className="size-1.5 rounded-full bg-[#B54422]"
+                                aria-hidden="true"
+                              />
+                              <span>{item.beforeBadge}</span>
+                            </motion.span>
+                          )}
+                        </AnimatePresence>
+                      </button>
+                    </div>
+
+                    <p className="text-sm sm:text-base text-[#4A4943] leading-relaxed max-w-2xl">
+                      {item.description}
+                    </p>
+                  </div>
+                </RevealItem>
+              );
+            })}
+          </RevealList>
         </div>
       </div>
+      <RailTicks />
     </section>
   );
 }

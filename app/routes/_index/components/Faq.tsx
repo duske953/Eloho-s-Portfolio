@@ -1,4 +1,5 @@
 import { ChevronRight } from 'lucide-react';
+import { RailTicks, Reveal } from '~/components/Motion';
 
 const faqs = [
   {
@@ -7,9 +8,9 @@ const faqs = [
       'No. I focus on how a team organizes records, permissions, workflows, and reporting. That same problem shows up across HR, fleet administration, verification, and hospitality.',
   },
   {
-    question: 'What changes when a manual workflow moves into one system?',
+    question: 'What changes when a manual workflow moves into internal software?',
     answer:
-      'Your team works from one shared record with clear status tracking, so nobody has to chase updates across separate files or messages. Repetitive steps can run automatically, while decisions that need judgment stay with your staff.',
+      'Your team works from shared records with clear status tracking, so nobody chases updates across separate files or messages. Repetitive checks run automatically, while decisions that need judgment stay with your staff.',
   },
   {
     question: 'Do we need a detailed plan before reaching out?',
@@ -19,7 +20,7 @@ const faqs = [
   {
     question: 'Can the system connect to tools and services we already use?',
     answer:
-      'Yes. On past projects, I connected payment providers, outside lookups, and verification services so records updated automatically. I can also work through incomplete provider documentation when needed.',
+      'Yes. On past projects, I connected payment providers, outside lookups, and verification services so records updated automatically without manual copying.',
   },
   {
     question: 'Are you open to full-time roles or project-based work?',
@@ -37,13 +38,14 @@ export default function Faq() {
   return (
     <section
       aria-labelledby="faq-heading"
-      className="bg-[#F7F5F0] py-20 sm:py-28 border-b border-[#141513]/[0.14]"
+      className="relative section-rails bg-[#FCFBFA] py-20 sm:py-28 border-b border-[#141513]/[0.12]"
     >
       <div className="dossier-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <h2 id="faq-heading" className="display-h2">
-              Straight answers on how I work.
+              Straight answers{' '}
+              <span className="text-[#646159]">on how I work.</span>
             </h2>
             <p className="text-base text-[#4A4943] leading-relaxed">
               Common questions from hiring managers, founders, and operations
@@ -54,9 +56,9 @@ export default function Faq() {
           <div className="lg:col-span-7 divide-y divide-[#141513]/[0.14] border-t border-b border-[#141513]/[0.14]">
             {faqs.map((item) => (
               <details key={item.question} className="faq-item group py-5">
-                <summary className="flex items-center gap-3 cursor-pointer text-base font-semibold text-[#141513] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14362B] rounded">
+                <summary className="flex items-center gap-3 cursor-pointer text-base font-semibold text-[#141513] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded">
                   <ChevronRight
-                    className="size-4 text-[#14362B] shrink-0 transition-transform duration-200 group-open:rotate-90"
+                    className="size-4 text-brand shrink-0 transition-transform duration-200 group-open:rotate-90"
                     aria-hidden="true"
                   />
                   <span>{item.question}</span>
@@ -67,8 +69,9 @@ export default function Faq() {
               </details>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
+      <RailTicks />
     </section>
   );
 }

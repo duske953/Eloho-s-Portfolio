@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { businessSystems } from '~/data/systems';
 import SystemUiPreview from '~/components/SystemUiPreview';
+import { RailTicks, Reveal, TabPanelFade } from '~/components/Motion';
 import { cn } from '~/lib/utils';
 
 export default function SystemsShowcase() {
@@ -20,28 +21,29 @@ export default function SystemsShowcase() {
   return (
     <section
       id="proof"
-      className="bg-[#14362B] text-[#F7F5F0] py-20 sm:py-28 scroll-mt-16"
+      className="relative section-rails-dark bg-brand text-[#F7F5F0] py-20 sm:py-28 scroll-mt-16"
     >
       <div id="systems" className="sr-only" aria-hidden="true" />
 
       <div className="dossier-container space-y-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <h2 className="font-display font-semibold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.09] text-[#F7F5F0]">
-              Proof from live business systems.
+              Internal software{' '}
+              <span className="text-brand-on-dark">teams use every day.</span>
             </h2>
           </div>
-          <p className="lg:col-span-5 text-base text-[#C9D6CE] leading-relaxed">
-            Open any folder tab below to review the operational problem, what
-            changed for the team, and a live sample interface.
+          <p className="lg:col-span-5 text-base text-brand-on-dark leading-relaxed">
+            Four applications built for HR, fleet administration, verification,
+            and hospitality teams, with interactive sample previews.
           </p>
-        </div>
+        </Reveal>
 
         {/* Physical Manila Folder-Tab Dossier */}
         <div>
           <div
             role="tablist"
-            aria-label="Live business system dossiers"
+            aria-label="Internal web application case studies"
             className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2 px-1"
           >
             {businessSystems.map((item) => {
@@ -54,10 +56,10 @@ export default function SystemsShowcase() {
                   aria-selected={isActive}
                   onClick={() => setActiveSlug(item.slug)}
                   className={cn(
-                    'text-left px-4 py-3.5 rounded-t-xl border-t border-x transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE8DF]',
+                    'text-left px-4 py-3.5 rounded-t-xl border-t border-x transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCFBFA]',
                     isActive
-                      ? 'bg-[#F7F5F0] text-[#141513] border-[#F7F5F0] relative z-10 -mb-px'
-                      : 'bg-[#D6CFC0] hover:bg-[#E5DFD2] text-[#2E2D29] border-transparent',
+                      ? 'bg-[#FCFBFA] text-[#141513] border-[#FCFBFA] relative z-10 -mb-px'
+                      : 'bg-[#E2E0D8] hover:bg-[#ECEAE3] text-[#2E2D29] border-transparent',
                   )}
                 >
                   <span className="font-display font-semibold text-sm sm:text-base block truncate">
@@ -79,21 +81,25 @@ export default function SystemsShowcase() {
           {/* Open Archival Paper Dossier Sheet */}
           <article
             role="tabpanel"
-            className="bg-[#F7F5F0] text-[#141513] rounded-b-2xl rounded-tr-none sm:rounded-tr-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+            className="bg-[#FCFBFA] text-[#141513] rounded-b-[22px] rounded-tr-none sm:rounded-tr-[22px] p-6 sm:p-10 shadow-[0_20px_50px_-24px_rgba(10,20,38,0.45)]"
           >
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-2">
-                <h3 className="font-display font-semibold text-3xl sm:text-4xl tracking-[-0.02em] text-[#141513] leading-tight">
-                  {project.name}
-                </h3>
-                <p className="text-base text-[#4A4943] leading-relaxed">
-                  {project.headline}
-                </p>
-              </div>
+            <TabPanelFade
+              activeKey={project.slug}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+            >
+              <div className="lg:col-span-5 space-y-6">
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-3xl sm:text-4xl tracking-[-0.02em] text-[#141513] leading-tight">
+                    {project.name}
+                  </h3>
+                  <p className="text-base text-[#4A4943] leading-relaxed">
+                    {project.headline}
+                  </p>
+                </div>
 
               {/* Clean stamped outcome bar */}
               <div className="py-4 border-t border-b border-[#141513]/[0.14] flex items-baseline justify-between gap-4">
-                <span className="font-display font-semibold text-3xl sm:text-4xl text-[#14362B] tabular-data shrink-0">
+                <span className="font-display font-semibold text-3xl sm:text-4xl text-brand tabular-data shrink-0">
                   {metricDisplay}
                 </span>
                 <div className="text-right">
@@ -119,7 +125,7 @@ export default function SystemsShowcase() {
                   </dd>
                 </div>
                 <div className="py-3 space-y-1">
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-[#14362B]">
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-brand">
                     Built
                   </dt>
                   <dd className="text-[#2C2C28] leading-relaxed">
@@ -139,7 +145,7 @@ export default function SystemsShowcase() {
               <div className="pt-2">
                 <Link
                   href={`/systems/${project.slug}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#14362B] hover:text-[#0E281F] underline decoration-[#14362B]/40 hover:decoration-[#14362B] group"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-deep underline decoration-brand/40 hover:decoration-brand group"
                 >
                   <span>Read the full breakdown</span>
                   <ArrowUpRight
@@ -153,9 +159,11 @@ export default function SystemsShowcase() {
             <div className="lg:col-span-7">
               <SystemUiPreview slug={project.slug} />
             </div>
+            </TabPanelFade>
           </article>
         </div>
       </div>
+      <RailTicks tone="dark" />
     </section>
   );
 }
