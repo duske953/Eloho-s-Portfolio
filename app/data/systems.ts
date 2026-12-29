@@ -32,15 +32,15 @@ export interface SystemCaseStudy {
 
 export const businessSystems: SystemCaseStudy[] = [
   {
-    slug: 'goflow-hr',
+    slug: 'hr-onboarding',
     index: '01',
-    name: 'GoFlow HR',
+    name: 'HR Onboarding Portal',
     category: 'HR Onboarding & Internal Workflow',
     framing: 'Onboarding Workflow',
     headline: 'Replacing PDF forms and email threads with a central onboarding system',
     oneLiner:
-      'An internal HR platform built at Gopsal Global so distributed employees can register, upload documents, and complete onboarding in one place while HR tracks progress.',
-    context: 'Internal HR platform used across multiple states at Gopsal Global.',
+      'An internal HR platform built so distributed employees can register, upload documents, and complete onboarding in one place while HR tracks progress.',
+    context: 'Internal HR onboarding platform used across multiple states.',
     keyMetric: {
       value: '35%+',
       label: 'Faster onboarding',
@@ -102,9 +102,9 @@ export const businessSystems: SystemCaseStudy[] = [
     },
   },
   {
-    slug: 'gopsal-fleet',
+    slug: 'fleet-operations',
     index: '02',
-    name: 'Gopsal Fleet Management',
+    name: 'Fleet Operations',
     category: 'Multi-Branch Fleet Administration',
     framing: 'Multi-Branch System',
     headline: 'Connecting vehicle intake, compliance, and payments across three cities',
@@ -172,9 +172,9 @@ export const businessSystems: SystemCaseStudy[] = [
     },
   },
   {
-    slug: 'verify-system',
+    slug: 'verification-portal',
     index: '03',
-    name: 'Verify',
+    name: 'Verification Portal',
     category: 'Employee & Guarantor Verification',
     framing: 'Verification Workflow',
     headline: 'Turning information-heavy verification into a structured, trackable process',
@@ -242,15 +242,15 @@ export const businessSystems: SystemCaseStudy[] = [
     },
   },
   {
-    slug: 'rockhills-dashboard',
+    slug: 'operations-dashboard',
     index: '04',
-    name: 'Rockhills Hotel Dashboard',
+    name: 'Operations Dashboard',
     category: 'Management Visibility & Reporting',
     framing: 'Reporting & Visibility',
     headline: 'Giving hotel management a clear daily view of operations and finances',
     oneLiner:
-      'A business reporting dashboard that brought Rockhills Hotel operational and financial figures together so management could review performance and approve reports from anywhere.',
-    context: 'Operational reporting dashboard built for Rockhills Hotel management.',
+      'A business reporting dashboard that brought operational and financial figures together so hotel management could review performance and approve reports from anywhere.',
+    context: 'Operational reporting dashboard built for hospitality management.',
     keyMetric: {
       value: '₦51M+',
       label: 'Revenue tracked in dashboard',
@@ -286,7 +286,7 @@ export const businessSystems: SystemCaseStudy[] = [
     stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB'],
     detail: {
       originalProblem:
-        'At Rockhills Hotel, the main challenge was visibility. Business records sat on paper across shifts, making daily oversight slow and easy to miss.',
+        'For hotel management, the main challenge was visibility. Business records sat on paper across shifts, making daily oversight slow and easy to miss.',
       howItWorkedBefore: [
         'Bookkeeping and operational records were kept on paper across shifts.',
         'Management lacked a quick, reliable way to monitor daily activity or verify figures remotely.',

@@ -8,29 +8,29 @@ const capabilities = [
     title: 'Move manual handoffs into one clear workflow',
     outcome:
       'Your team submits requests and files in one place. Everyone sees their next step, and managers know immediately what is done and what is waiting.',
-    proofLabel: 'GoFlow HR · 35%+ faster onboarding',
-    proofHref: '/systems/goflow-hr',
+    proofLabel: 'HR Onboarding Portal · 35%+ faster onboarding',
+    proofHref: '/systems/hr-onboarding',
   },
   {
     title: 'Keep your whole team on one shared record',
     outcome:
       'Everyone works from the same up-to-date information under clear role permissions. You stop reconciling conflicting spreadsheets or asking three people for the latest numbers.',
-    proofLabel: 'Gopsal Fleet · 3 cities on one system',
-    proofHref: '/systems/gopsal-fleet',
+    proofLabel: 'Fleet Operations · 3 cities on one system',
+    proofHref: '/systems/fleet-operations',
   },
   {
     title: 'Automate repetitive checks and connect outside services',
     outcome:
       'Routine confirmations, record lookups, and standard document generation run automatically inside your workflow. Your staff focus on decisions that need human judgment.',
-    proofLabel: 'Verify · 500+ & 300+ checks',
-    proofHref: '/systems/verify-system',
+    proofLabel: 'Verification Portal · 500+ & 300+ checks',
+    proofHref: '/systems/verification-portal',
   },
   {
     title: 'Give leadership a clear daily view of operations',
     outcome:
       'When key numbers sit in notebooks or scattered files, decisions wait on manual summaries. I turn operational records into live reports leadership can review and approve anytime.',
-    proofLabel: 'Rockhills Hotel · NGN 51M+ surfaced',
-    proofHref: '/systems/rockhills-dashboard',
+    proofLabel: 'Operations Dashboard · NGN 51M+ tracked',
+    proofHref: '/systems/operations-dashboard',
   },
 ];
 

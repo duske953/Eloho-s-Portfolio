@@ -29,11 +29,20 @@ export async function generateMetadata({
   return {
     title: `${project.name} | Eloho Kennedy`,
     description: project.oneLiner,
+    alternates: {
+      canonical: `/systems/${project.slug}`,
+    },
     openGraph: {
-      title: `${project.name} | ${project.category}`,
+      title: `${project.name} | Eloho Kennedy`,
       description: project.oneLiner,
       url: `https://eloho.dev/systems/${project.slug}`,
       images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.name} | Eloho Kennedy`,
+      description: project.oneLiner,
+      images: ['/Eloho-OG.png'],
     },
   };
 }
