@@ -3,12 +3,25 @@ import StandaloneBuildView from '../components/StandaloneBuildView';
 import { DEFAULT_OG_IMAGES } from '~/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Anonymo | Earlier Standalone Build | Eloho Kennedy',
+  title: 'Anonymo | Earlier Build | Eloho Kennedy',
   description:
     'Earlier standalone live chat web application with temporary session-only messaging, random usernames, typing indicators, and timestamps.',
+  alternates: {
+    canonical: '/projects/anonymo',
+  },
   openGraph: {
+    title: 'Anonymo | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone live chat web application with temporary session-only messaging, random usernames, typing indicators, and timestamps.',
     url: 'https://eloho.dev/projects/anonymo',
     images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Anonymo | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone live chat web application built by Eloho Kennedy.',
+    images: ['/Eloho-OG.png'],
   },
 };
 

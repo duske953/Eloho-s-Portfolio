@@ -1,10 +1,17 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG_IMAGES } from '~/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Freebies | Useful Tools for Your Business',
-  description: 'Explore a collection of free tools and resources designed to help small businesses audit their security, SEO, and overall online performance.',
+  title: 'Free Tools | Eloho Kennedy',
+  description:
+    'Archived browser utilities built earlier for checking website performance, security headers, and link previews.',
+  robots: {
+    index: false,
+    follow: false,
+  },
   openGraph: {
     url: 'https://eloho.dev/freebies',
+    images: DEFAULT_OG_IMAGES,
   },
 };
 

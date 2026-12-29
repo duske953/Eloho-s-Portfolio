@@ -3,12 +3,25 @@ import StandaloneBuildView from '../components/StandaloneBuildView';
 import { DEFAULT_OG_IMAGES } from '~/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Geocoords | Earlier Standalone Build | Eloho Kennedy',
+  title: 'Geocoords | Earlier Build | Eloho Kennedy',
   description:
     'Earlier standalone web mapping tool for finding nearby services, checking distances, and getting step-by-step route directions.',
+  alternates: {
+    canonical: '/projects/geocoords',
+  },
   openGraph: {
+    title: 'Geocoords | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone web mapping tool for finding nearby services, checking distances, and getting step-by-step route directions.',
     url: 'https://eloho.dev/projects/geocoords',
     images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Geocoords | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone web mapping tool built by Eloho Kennedy.',
+    images: ['/Eloho-OG.png'],
   },
 };
 

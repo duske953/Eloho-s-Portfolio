@@ -3,12 +3,25 @@ import StandaloneBuildView from '../components/StandaloneBuildView';
 import { DEFAULT_OG_IMAGES } from '~/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Music Snip | Earlier Standalone Build | Eloho Kennedy',
+  title: 'Music Snip | Earlier Build | Eloho Kennedy',
   description:
     'Earlier standalone music discovery web application for searching tracks, browsing trending albums, playing 30-second previews, and saving favorites.',
+  alternates: {
+    canonical: '/projects/music-snip',
+  },
   openGraph: {
+    title: 'Music Snip | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone music discovery web application for searching tracks, browsing trending albums, playing 30-second previews, and saving favorites.',
     url: 'https://eloho.dev/projects/music-snip',
     images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Music Snip | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone music discovery web application built by Eloho Kennedy.',
+    images: ['/Eloho-OG.png'],
   },
 };
 

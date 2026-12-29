@@ -45,9 +45,6 @@ export const metadata: Metadata = {
     'Eloho Kennedy, Software Developer, Internal Web Applications, Manual Workflow Replacement, Internal Tools Developer, Full Stack Developer',
   authors: [{ name: 'Eloho Kennedy', url: 'https://eloho.dev' }],
   metadataBase: new URL('https://eloho.dev'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: 'Eloho Kennedy | Building Internal Web Applications',
     description:

@@ -9,9 +9,22 @@ export const metadata: Metadata = {
   title: 'Privacy Policy | Eloho Kennedy',
   description:
     'How Eloho Kennedy collects, uses, and protects information shared on eloho.dev.',
+  alternates: {
+    canonical: '/privacy-policy',
+  },
   openGraph: {
+    title: 'Privacy Policy | Eloho Kennedy',
+    description:
+      'How Eloho Kennedy collects, uses, and protects information shared on eloho.dev.',
     url: 'https://eloho.dev/privacy-policy',
     images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Eloho Kennedy',
+    description:
+      'How Eloho Kennedy collects, uses, and protects information shared on eloho.dev.',
+    images: ['/Eloho-OG.png'],
   },
 };
 

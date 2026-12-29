@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import Navbar from './components/Navbar';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 import Hero from './routes/_index/components/Hero';
 import ProblemsSolved from './routes/_index/components/ProblemsSolved';
 import WorkflowStage from './routes/_index/components/WorkflowStage';

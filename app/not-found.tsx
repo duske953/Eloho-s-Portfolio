@@ -7,6 +7,10 @@ import { RailTicks } from '~/components/Motion';
 export const metadata: Metadata = {
   title: 'Page Not Found | Eloho Kennedy',
   description: 'The page you requested could not be found on eloho.dev.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function NotFoundPage() {

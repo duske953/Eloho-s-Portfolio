@@ -3,12 +3,25 @@ import StandaloneBuildView from '../components/StandaloneBuildView';
 import { DEFAULT_OG_IMAGES } from '~/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Byte-Cart | Earlier Standalone Build | Eloho Kennedy',
+  title: 'Byte-Cart | Earlier Build | Eloho Kennedy',
   description:
     'Earlier standalone e-commerce application with customer accounts, product categories, shopping cart, order dashboard, and online checkout.',
+  alternates: {
+    canonical: '/projects/byte-cart',
+  },
   openGraph: {
+    title: 'Byte-Cart | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone e-commerce application with customer accounts, product categories, shopping cart, order dashboard, and online checkout.',
     url: 'https://eloho.dev/projects/byte-cart',
     images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Byte-Cart | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone e-commerce web application built by Eloho Kennedy.',
+    images: ['/Eloho-OG.png'],
   },
 };
 

@@ -6,10 +6,23 @@ export const metadata: Metadata = {
   description:
     'Background, experience, and approach of Eloho Kennedy, a software developer building internal web applications that replace manual workflows.',
   keywords:
-    'Eloho Kennedy, Business Systems Developer, Internal Tools Developer, Software Developer Nigeria, Gopsal Global, University of Benin',
+    'Eloho Kennedy, Software Developer, Internal Web Applications, Manual Workflow Replacement, Internal Tools Developer, Gopsal Global, University of Benin',
+  alternates: {
+    canonical: '/about-me',
+  },
   openGraph: {
+    title: 'About | Eloho Kennedy',
+    description:
+      'Background, experience, and approach of Eloho Kennedy, a software developer building internal web applications that replace manual workflows.',
     url: 'https://eloho.dev/about-me',
     images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About | Eloho Kennedy',
+    description:
+      'Software developer building internal web applications that replace manual workflows.',
+    images: ['/Eloho-OG.png'],
   },
 };
 

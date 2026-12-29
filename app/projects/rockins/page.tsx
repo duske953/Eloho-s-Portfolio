@@ -3,12 +3,25 @@ import StandaloneBuildView from '../components/StandaloneBuildView';
 import { DEFAULT_OG_IMAGES } from '~/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'RockIns | Earlier Standalone Build | Eloho Kennedy',
+  title: 'RockIns | Earlier Build | Eloho Kennedy',
   description:
     'Earlier standalone hotel booking web application with guest accounts, room browsing, reviews, bookmarks, and online checkout.',
+  alternates: {
+    canonical: '/projects/rockins',
+  },
   openGraph: {
+    title: 'RockIns | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone hotel booking web application with guest accounts, room browsing, reviews, bookmarks, and online checkout.',
     url: 'https://eloho.dev/projects/rockins',
     images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'RockIns | Earlier Build | Eloho Kennedy',
+    description:
+      'Earlier standalone hotel booking web application built by Eloho Kennedy.',
+    images: ['/Eloho-OG.png'],
   },
 };
 
