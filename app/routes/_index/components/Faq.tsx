@@ -27,11 +27,6 @@ const faqs = [
     answer:
       'Both, depending on fit. I am open to full-time software roles building internal applications, as well as focused projects where a team wants to replace a specific manual workflow.',
   },
-  {
-    question: 'How does your engineering background help on business projects?',
-    answer:
-      'Studying Electrical and Electronics Engineering trained me to trace how inputs, outputs, and constraints affect a whole system. That helps me spot workflow bottlenecks and permission gaps early.',
-  },
 ];
 
 export default function Faq() {

@@ -36,19 +36,19 @@ const experience = [
       'Business support organization working across HR, payroll, fleet administration, and related management services.',
     highlights: [
       {
-        text: 'Helped build GoFlow HR, replacing a PDF-and-email employee onboarding process with a central platform used by around 130 people across locations, reducing onboarding time by at least 35%.',
-        href: '/systems/goflow-hr',
-        linkLabel: 'GoFlow HR breakdown',
+        text: 'Helped build an internal HR onboarding portal, replacing a PDF-and-email employee onboarding process with a central platform used by around 130 people across locations, reducing onboarding time by at least 35%.',
+        href: '/systems/hr-onboarding',
+        linkLabel: 'HR onboarding breakdown',
       },
       {
-        text: 'Develop and maintain a multi-branch fleet management system supporting around 30 vehicles per month across Port Harcourt, Lagos, and Abuja, connecting vehicle lookups, compliance records, branch permissions, and automatic payment confirmation.',
-        href: '/systems/gopsal-fleet',
-        linkLabel: 'Fleet system breakdown',
+        text: 'Develop and maintain a multi-branch fleet operations system supporting around 30 vehicles per month across Port Harcourt, Lagos, and Abuja, connecting vehicle lookups, compliance records, branch permissions, and automatic payment confirmation.',
+        href: '/systems/fleet-operations',
+        linkLabel: 'Fleet operations breakdown',
       },
       {
-        text: 'Worked on Verify to structure employee and guarantor verification workflows, processing over 300 guarantor checks and verifying over 500 employee details with structured PDF record exports.',
-        href: '/systems/verify-system',
-        linkLabel: 'Verify breakdown',
+        text: 'Worked on an employee and guarantor verification portal, processing over 300 guarantor checks and verifying over 500 employee details with structured PDF record exports.',
+        href: '/systems/verification-portal',
+        linkLabel: 'Verification portal breakdown',
       },
     ],
   },
@@ -61,8 +61,8 @@ const experience = [
     highlights: [
       {
         text: 'Replaced scattered paper bookkeeping with a central management dashboard built for daily review.',
-        href: '/systems/rockhills-dashboard',
-        linkLabel: 'Rockhills breakdown',
+        href: '/systems/operations-dashboard',
+        linkLabel: 'Operations dashboard breakdown',
       },
       {
         text: 'Brought financial figures (approx. NGN 51M revenue and NGN 41M net proceeds tracked) into clear views management could review and approve from a phone.',
@@ -317,19 +317,11 @@ export default function AboutMePage() {
         {/* Education & Beyond the Screen */}
         <section className="section-rails bg-[#FCFBFA] py-20 sm:py-24">
           <div className="dossier-container space-y-16">
-            <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-5 space-y-3">
-                <h2 className="display-h2">
-                  Engineering roots,{' '}
-                  <span className="text-[#646159]">
-                    applied to daily operations.
-                  </span>
+            <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5">
+                <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#141513] tracking-[-0.02em]">
+                  Education
                 </h2>
-                <p className="text-sm sm:text-base text-[#4A4943] leading-relaxed">
-                  Studying engineering shaped how I break down problems: look at
-                  the whole system, trace how inputs move through it, identify
-                  constraints, and design something reliable.
-                </p>
               </div>
 
               <div className="lg:col-span-7 rounded-2xl bg-[#F5F4F0] border border-[#141513]/[0.12] p-7 sm:p-8 flex flex-col sm:flex-row justify-between items-start gap-6">
