@@ -1,8 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from 'motion/react';
 import {
   ArrowDownRight,
   FileText,
@@ -51,6 +56,11 @@ const manualIncomingItems = [
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isCardInView = useInView(cardRef, {
+    amount: 0.65,
+    margin: '0px 0px -80px 0px',
+  });
   const [view, setView] = useState<'app' | 'manual'>('manual');
   const [visibleCount, setVisibleCount] = useState(1);
   const [userInteracted, setUserInteracted] = useState(false);
@@ -65,37 +75,37 @@ export default function Hero() {
     }
   }, [prefersReducedMotion]);
 
-  // Sequence incoming manual messages (1 -> 2 -> 3), then resolve once into Web application
+  // Sequence incoming manual messages (1 -> 2 -> 3) only while the card is actually in view, then resolve into Web application
   useEffect(() => {
     if (prefersReducedMotion) return;
     if (view !== 'manual') return;
 
-    // If user manually clicked back to Manual workflow, gently reveal all 3 rows without auto-switching away
+    // If user manually clicked back to Manual workflow, briskly reveal all 3 rows without auto-switching away
     if (userInteracted) {
       if (visibleCount >= manualIncomingItems.length) return;
       const timer = window.setTimeout(() => {
         setVisibleCount((prev) =>
           Math.min(prev + 1, manualIncomingItems.length),
         );
-      }, 650);
+      }, 420);
       return () => window.clearTimeout(timer);
     }
 
-    if (autoCompleted || hovered) return;
+    if (autoCompleted || hovered || !isCardInView) return;
 
     if (visibleCount < manualIncomingItems.length) {
-      const delay = visibleCount === 1 ? 1250 : 1400;
+      const delay = visibleCount === 1 ? 750 : 800;
       const timer = window.setTimeout(() => {
         setVisibleCount((prev) => prev + 1);
       }, delay);
       return () => window.clearTimeout(timer);
     }
 
-    // All 3 incoming items have landed; hold briefly so reader takes them in, then resolve to Web application
+    // All 3 incoming items have landed; hold briefly, then resolve to Web application
     const switchTimer = window.setTimeout(() => {
       setView('app');
       setAutoCompleted(true);
-    }, 2200);
+    }, 1250);
 
     return () => window.clearTimeout(switchTimer);
   }, [
@@ -104,6 +114,7 @@ export default function Hero() {
     userInteracted,
     hovered,
     autoCompleted,
+    isCardInView,
     prefersReducedMotion,
   ]);
 
@@ -162,6 +173,7 @@ export default function Hero() {
 
           {/* Right: First-viewport working thesis (Manual vs. Live App switchboard) */}
           <div
+            ref={cardRef}
             className="lg:col-span-6 space-y-3"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
@@ -225,7 +237,7 @@ export default function Hero() {
                 {view === 'app' ? (
                   <SystemUiPreview
                     slug="hr-onboarding"
-                    autoDemo={!userInteracted}
+                    autoDemo={!userInteracted && isCardInView}
                     minHeightClass="min-h-[408px]"
                   />
                 ) : (

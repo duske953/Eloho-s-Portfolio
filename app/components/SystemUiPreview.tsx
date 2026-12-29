@@ -140,6 +140,7 @@ function OnboardingPreview({
   );
   const [activityNote, setActivityNote] = useState<string | null>(null);
   const [demoCancelled, setDemoCancelled] = useState(false);
+  const [demoFinished, setDemoFinished] = useState(false);
   const completionTimersRef = useRef<number[]>([]);
 
   const clearCompletionTimers = () => {
@@ -170,7 +171,7 @@ function OnboardingPreview({
       );
       setJustCompleted((prev) => ({ ...prev, [personId]: true }));
       setActivityNote(`${personName} submitted missing files`);
-    }, 1150);
+    }, 700);
 
     completionTimersRef.current.push(t);
   };
@@ -187,28 +188,29 @@ function OnboardingPreview({
 
   // Optional one-time guided demo in Hero: Pending -> Remind T. Adeyemi -> Files uploaded -> All
   useEffect(() => {
-    if (!autoDemo || prefersReducedMotion || demoCancelled) return;
+    if (!autoDemo || prefersReducedMotion || demoCancelled || demoFinished) return;
 
     const t1 = window.setTimeout(() => {
       setFilter('pending');
       setActivityNote('Filtered to pending staff');
-    }, 1050);
+    }, 600);
 
     const t2 = window.setTimeout(() => {
       triggerRemind('EMP-106', 'T. Adeyemi');
-    }, 2200);
+    }, 1250);
 
     const t3 = window.setTimeout(() => {
       setFilter('all');
       setJustCompleted({});
-    }, 4700);
+      setDemoFinished(true);
+    }, 2850);
 
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
     };
-  }, [autoDemo, prefersReducedMotion, demoCancelled]);
+  }, [autoDemo, prefersReducedMotion, demoCancelled, demoFinished]);
 
   const visible = staff.filter((person) => {
     if (filter === 'all') return true;
