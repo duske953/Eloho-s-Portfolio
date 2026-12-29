@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowDownRight,
   FileText,
@@ -22,8 +22,99 @@ const clientPortraits = [
   { src: '/testimonials/Mariia.jpeg', alt: 'Mariia Antoshchuk' },
 ];
 
+const manualIncomingItems = [
+  {
+    id: 'email-pdf',
+    icon: Mail,
+    sender: 'T. Adeyemi',
+    channel: 'Email',
+    subject: 'Re: Re: Onboarding Form_final_v2.pdf',
+    body: '"Sent page one here. I will scan the signed copy and send it on WhatsApp tomorrow."',
+  },
+  {
+    id: 'sheet-conflict',
+    icon: FileSpreadsheet,
+    sender: 'HR Shared Folder',
+    channel: 'Spreadsheet',
+    subject: 'Staff_Tracker_UPDATED_COPY.xlsx',
+    body: 'Three staff members edited different copies. Nobody knows which list has the latest status.',
+  },
+  {
+    id: 'manager-ping',
+    icon: AlertCircle,
+    sender: 'Ops Manager',
+    channel: 'Follow-up',
+    subject: 'Who is still missing documents this week?',
+    body: 'Managers check email threads and message logs by hand to find out who is stuck.',
+  },
+];
+
 export default function Hero() {
-  const [view, setView] = useState<'app' | 'manual'>('app');
+  const prefersReducedMotion = useReducedMotion();
+  const [view, setView] = useState<'app' | 'manual'>('manual');
+  const [visibleCount, setVisibleCount] = useState(1);
+  const [userInteracted, setUserInteracted] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [autoCompleted, setAutoCompleted] = useState(false);
+
+  // Respect prefers-reduced-motion: show all rows statically without timers
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setVisibleCount(manualIncomingItems.length);
+      setAutoCompleted(true);
+    }
+  }, [prefersReducedMotion]);
+
+  // Sequence incoming manual messages (1 -> 2 -> 3), then resolve once into Web application
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    if (view !== 'manual') return;
+
+    // If user manually clicked back to Manual workflow, gently reveal all 3 rows without auto-switching away
+    if (userInteracted) {
+      if (visibleCount >= manualIncomingItems.length) return;
+      const timer = window.setTimeout(() => {
+        setVisibleCount((prev) =>
+          Math.min(prev + 1, manualIncomingItems.length),
+        );
+      }, 650);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (autoCompleted || hovered) return;
+
+    if (visibleCount < manualIncomingItems.length) {
+      const delay = visibleCount === 1 ? 1250 : 1400;
+      const timer = window.setTimeout(() => {
+        setVisibleCount((prev) => prev + 1);
+      }, delay);
+      return () => window.clearTimeout(timer);
+    }
+
+    // All 3 incoming items have landed; hold briefly so reader takes them in, then resolve to Web application
+    const switchTimer = window.setTimeout(() => {
+      setView('app');
+      setAutoCompleted(true);
+    }, 2200);
+
+    return () => window.clearTimeout(switchTimer);
+  }, [
+    view,
+    visibleCount,
+    userInteracted,
+    hovered,
+    autoCompleted,
+    prefersReducedMotion,
+  ]);
+
+  const handleSelectView = (next: 'manual' | 'app') => {
+    setUserInteracted(true);
+    setAutoCompleted(true);
+    if (next === 'manual' && view !== 'manual') {
+      setVisibleCount(prefersReducedMotion ? manualIncomingItems.length : 1);
+    }
+    setView(next);
+  };
 
   return (
     <section className="relative section-rails bg-[#F5F4F0] pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-[#141513]/[0.12]">
@@ -70,7 +161,11 @@ export default function Hero() {
           </div>
 
           {/* Right: First-viewport working thesis (Manual vs. Live App switchboard) */}
-          <div className="lg:col-span-6 space-y-3">
+          <div
+            className="lg:col-span-6 space-y-3"
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-medium text-[#4A4943]">
                 Example: employee onboarding
@@ -84,7 +179,7 @@ export default function Hero() {
                   type="button"
                   role="tab"
                   aria-selected={view === 'manual'}
-                  onClick={() => setView('manual')}
+                  onClick={() => handleSelectView('manual')}
                   className={cn(
                     'relative px-3.5 py-1 rounded-full text-xs font-medium transition-colors',
                     view === 'manual'
@@ -105,7 +200,7 @@ export default function Hero() {
                   type="button"
                   role="tab"
                   aria-selected={view === 'app'}
-                  onClick={() => setView('app')}
+                  onClick={() => handleSelectView('app')}
                   className={cn(
                     'relative px-3.5 py-1 rounded-full text-xs font-medium transition-colors',
                     view === 'app'
@@ -125,71 +220,129 @@ export default function Hero() {
               </div>
             </div>
 
-            <TabPanelFade activeKey={view}>
-              {view === 'app' ? (
-                <SystemUiPreview slug="goflow-hr" />
-              ) : (
-                <div className="rounded-[18px] bg-[#FFFFFF] border border-[#141513]/[0.12] workflow-card overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-3 border-b border-[#141513]/[0.12] bg-[#F4E7E1]">
-                    <span className="text-xs font-semibold text-[#8C3116]">
-                      Scattered Inbox & Folders
-                    </span>
-                    <span className="text-[11px] font-medium text-[#B54422]">
-                      Before replacement
-                    </span>
-                  </div>
-                  <div className="divide-y divide-[#141513]/[0.1]">
-                    <div className="p-4 flex gap-3.5 items-start">
-                      <Mail
-                        className="size-4 text-[#B54422] shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <div className="space-y-1">
-                        <p className="text-sm font-medium text-[#141513]">
-                          Re: Re: Onboarding Form_final_v2.pdf
-                        </p>
-                        <p className="text-xs text-[#4A4943] leading-relaxed">
-                          &ldquo;Sent page one here. I will scan the signed copy
-                          and send it on WhatsApp tomorrow.&rdquo;
-                        </p>
-                      </div>
+            <div className="min-h-[408px]">
+              <TabPanelFade activeKey={view}>
+                {view === 'app' ? (
+                  <SystemUiPreview
+                    slug="hr-onboarding"
+                    autoDemo={!userInteracted}
+                    minHeightClass="min-h-[408px]"
+                  />
+                ) : (
+                  <div className="rounded-[18px] bg-[#FFFFFF] border border-[#141513]/[0.12] workflow-card overflow-hidden min-h-[408px] flex flex-col">
+                    <div className="relative flex items-center justify-between gap-3 px-4 py-3 border-b border-[#141513]/[0.12] bg-[#F4E7E1]">
+                      <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#8C3116]">
+                        <span
+                          className="size-2 rounded-full bg-[#B54422]"
+                          aria-hidden="true"
+                        />
+                        Scattered Inbox &amp; Folders
+                      </span>
+                      <motion.span
+                        key={visibleCount}
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { scale: 0.9, opacity: 0.6 }
+                        }
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className="inline-flex items-center rounded-full bg-[#B54422]/12 px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[#8C3116]"
+                      >
+                        {visibleCount} unread
+                      </motion.span>
                     </div>
 
-                    <div className="p-4 flex gap-3.5 items-start">
-                      <FileSpreadsheet
-                        className="size-4 text-[#B54422] shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <div className="space-y-1">
-                        <p className="text-sm font-medium text-[#141513]">
-                          Staff_Tracker_UPDATED_COPY.xlsx
-                        </p>
-                        <p className="text-xs text-[#4A4943] leading-relaxed">
-                          Three staff members edited different copies. Nobody
-                          knows which list has the latest status.
-                        </p>
-                      </div>
+                    <div className="divide-y divide-[#141513]/[0.1] flex-1">
+                      <AnimatePresence initial={false}>
+                        {manualIncomingItems
+                          .slice(0, visibleCount)
+                          .reverse()
+                          .map((item, displayIndex) => {
+                            const Icon = item.icon;
+                            const isNewest = displayIndex === 0;
+                            const timeLabel =
+                              displayIndex === 0
+                                ? 'Just now'
+                                : displayIndex === 1
+                                  ? '1m ago'
+                                  : '3m ago';
+
+                            return (
+                              <motion.div
+                                key={item.id}
+                                layout={!prefersReducedMotion}
+                                initial={
+                                  prefersReducedMotion
+                                    ? false
+                                    : {
+                                        opacity: 0,
+                                        y: -16,
+                                        backgroundColor:
+                                          'rgba(181, 68, 34, 0.1)',
+                                      }
+                                }
+                                animate={{
+                                  opacity: 1,
+                                  y: 0,
+                                  backgroundColor: isNewest
+                                    ? 'rgba(244, 231, 225, 0.34)'
+                                    : 'rgba(255, 255, 255, 0)',
+                                }}
+                                transition={{
+                                  duration: 0.36,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className="p-4 flex gap-3.5 items-start"
+                              >
+                                <div className="relative shrink-0 mt-0.5">
+                                  <Icon
+                                    className="size-4 text-[#B54422]"
+                                    aria-hidden="true"
+                                  />
+                                  {isNewest && (
+                                    <span
+                                      className="absolute -top-0.5 -right-0.5 size-1.5 rounded-full bg-[#B54422]"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                </div>
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-medium text-[#8C3116] truncate">
+                                      {item.sender} · {item.channel}
+                                    </span>
+                                    <span className="font-mono text-[11px] tabular-nums text-[#646159] shrink-0">
+                                      {timeLabel}
+                                    </span>
+                                  </div>
+                                  <p className="text-sm font-medium text-[#141513] leading-snug">
+                                    {item.subject}
+                                  </p>
+                                  <p className="text-xs text-[#4A4943] leading-relaxed">
+                                    {item.body}
+                                  </p>
+                                </div>
+                              </motion.div>
+                            );
+                          })}
+                      </AnimatePresence>
                     </div>
 
-                    <div className="p-4 flex gap-3.5 items-start">
-                      <AlertCircle
-                        className="size-4 text-[#B54422] shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <div className="space-y-1">
-                        <p className="text-sm font-medium text-[#141513]">
-                          Blind follow-ups every week
-                        </p>
-                        <p className="text-xs text-[#4A4943] leading-relaxed">
-                          Managers check email threads and message logs by hand
-                          to find out who is stuck and what is missing.
-                        </p>
-                      </div>
+                    <div className="mt-auto flex items-center justify-between gap-2 px-4 py-3 border-t border-[#141513]/[0.1] bg-[#FAF9F6] text-[11px] text-[#5A5850]">
+                      <span>Scattered across threads</span>
+                      <span className="font-mono tabular-nums text-[#8C3116]">
+                        {visibleCount === 1
+                          ? '1st message received'
+                          : visibleCount === 2
+                            ? 'Conflicting copies detected'
+                            : '3 threads out of sync'}
+                      </span>
                     </div>
                   </div>
-                </div>
-              )}
-            </TabPanelFade>
+                )}
+              </TabPanelFade>
+            </div>
           </div>
         </div>
 
