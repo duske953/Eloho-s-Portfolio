@@ -6,7 +6,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import ContactModal from './ContactModal';
 import BrandLogo from './BrandLogo';
 import { openCommandPalette } from './CommandPalette';
-import { Briefcase, FolderOpen, User, Mail, Search } from 'lucide-react';
+import { Briefcase, FolderOpen, Workflow, User, Search } from 'lucide-react';
 
 const navLinks = [
   { href: '/#how-i-help', label: 'How I Help' },
@@ -145,22 +145,12 @@ export function BottomNavBar() {
         <BottomNavLink href="/#proof" text="Work">
           <FolderOpen className="size-4" aria-hidden="true" />
         </BottomNavLink>
+        <BottomNavLink href="/#process" text="Process">
+          <Workflow className="size-4" aria-hidden="true" />
+        </BottomNavLink>
         <BottomNavLink href="/about-me" text="About">
           <User className="size-4" aria-hidden="true" />
         </BottomNavLink>
-        <li className="flex justify-center">
-          <ContactModal
-            btnText={
-              <span className="flex flex-col items-center gap-1 text-brand">
-                <Mail className="size-4" aria-hidden="true" />
-                <span className="text-[10px] font-semibold uppercase tracking-wider">
-                  Contact
-                </span>
-              </span>
-            }
-            className="bg-transparent hover:bg-[#F5F4F0] px-2 py-1.5 h-auto rounded-full border-none shadow-none"
-          />
-        </li>
       </ul>
     </nav>
   );
