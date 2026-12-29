@@ -16,7 +16,7 @@ import { Textarea } from './ui/textarea';
 import { InferType, object, string } from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { ReactNode, useId, useState, useTransition } from 'react';
+import { ReactNode, useEffect, useId, useState, useTransition } from 'react';
 import { ReloadIcon } from '@radix-ui/react-icons';
 import { toast } from 'react-toastify';
 import { cn } from '~/lib/utils';
@@ -41,9 +41,11 @@ export const userDetailsSchema = object({
 export default function ContactModal({
   btnText = 'Get in Touch',
   className,
+  listenForGlobalOpen = false,
 }: {
   btnText?: string | ReactNode;
   className?: string;
+  listenForGlobalOpen?: boolean;
 }) {
   const formId = useId();
   const {
@@ -57,6 +59,13 @@ export default function ContactModal({
   });
   const [isPending, startTransition] = useTransition();
   const [contactModal, setContactModal] = useState(false);
+
+  useEffect(() => {
+    if (!listenForGlobalOpen) return;
+    const onOpen = () => setContactModal(true);
+    window.addEventListener('open-contact-modal', onOpen);
+    return () => window.removeEventListener('open-contact-modal', onOpen);
+  }, [listenForGlobalOpen]);
 
   function renderContactModal(state: boolean) {
     if (isPending) return;
@@ -98,12 +107,12 @@ export default function ContactModal({
           {btnText}
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-[#F7F5F0] border-[#141513]/20 text-[#141513] sm:rounded-2xl">
+      <DialogContent className="bg-[#FCFBFA] border-[#141513]/15 text-[#141513]">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl font-semibold text-[#141513]">
+          <DialogTitle className="font-display text-xl sm:text-2xl font-semibold text-[#141513]">
             Start a conversation
           </DialogTitle>
-          <DialogDescription className="text-sm text-[#4A4943] leading-relaxed pt-1">
+          <DialogDescription className="text-sm text-[#4A4943] leading-relaxed">
             Tell me about the role, team, or manual process you are working on.
             I reply within one business day.
           </DialogDescription>
@@ -113,7 +122,7 @@ export default function ContactModal({
           id={formId}
           noValidate
           onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4 mt-2"
+          className="space-y-3.5"
         >
           <div className="space-y-1.5">
             <Label htmlFor={`${formId}-name`} className="text-[#141513] text-sm font-medium">
@@ -126,7 +135,7 @@ export default function ContactModal({
               placeholder="Your name"
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? `${formId}-name-error` : undefined}
-              className="bg-[#FFFFFF] border-[#141513]/20 text-base text-[#141513] placeholder:text-[#78766E] min-h-[44px] focus-visible:ring-[#14362B]"
+              className="bg-[#FFFFFF] border-[#141513]/20 text-base text-[#141513] placeholder:text-[#78766E] min-h-[44px] focus-visible:ring-brand"
               {...register('name')}
             />
             {errors.name && (
@@ -154,7 +163,7 @@ export default function ContactModal({
               placeholder="you@company.com"
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? `${formId}-email-error` : undefined}
-              className="bg-[#FFFFFF] border-[#141513]/20 text-base text-[#141513] placeholder:text-[#78766E] min-h-[44px] focus-visible:ring-[#14362B]"
+              className="bg-[#FFFFFF] border-[#141513]/20 text-base text-[#141513] placeholder:text-[#78766E] min-h-[44px] focus-visible:ring-brand"
               {...register('email')}
             />
             {errors.email && (
@@ -175,13 +184,13 @@ export default function ContactModal({
             </Label>
             <Textarea
               id={`${formId}-message`}
-              rows={4}
+              rows={3}
               placeholder="Tell me briefly about the role, team, or workflow you want to discuss."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={
                 errors.message ? `${formId}-message-error` : undefined
               }
-              className="bg-[#FFFFFF] border-[#141513]/20 text-base text-[#141513] placeholder:text-[#78766E] focus-visible:ring-[#14362B]"
+              className="bg-[#FFFFFF] border-[#141513]/20 text-base text-[#141513] placeholder:text-[#78766E] focus-visible:ring-brand"
               {...register('message')}
             />
             {errors.message && (
@@ -203,7 +212,7 @@ export default function ContactModal({
             <Button
               type="submit"
               disabled={isPending}
-              className="w-full sm:w-auto bg-[#14362B] hover:bg-[#0E281F] text-[#F7F5F0] rounded-lg px-6 min-h-[44px] text-sm font-medium"
+              className="w-full sm:w-auto bg-brand hover:bg-brand-deep text-[#FCFBFA] rounded-full px-6 min-h-[44px] text-sm font-medium"
             >
               {isPending && (
                 <ReloadIcon className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />

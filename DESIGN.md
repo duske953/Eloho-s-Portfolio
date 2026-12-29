@@ -4,18 +4,19 @@ Visual identity for `eloho.dev` (Eloho Kennedy — Software Developer building i
 
 ## Physical Scene & Color Strategy
 - **Use scene**: Operations directors, founders, HR managers, and hiring managers reviewing the site on bright office monitors or phones during the workday.
-- **Strategy**: Committed warm-office palette with full-bleed deep ledger green bands owning the Proof Dossier and Closing CTA sections.
+- **Strategy**: Committed warm-office palette with full-bleed Archival Cobalt blue bands owning the Proof Dossier and Closing CTA sections.
 
 ### Tokens
 | Role | Hex | Usage |
 |---|---|---|
-| Ground (Putty) | `#ECE8DF` | Primary page canvas, Navbar, How I Help, Process, Archive, Footer |
-| Surface (Archival Paper) | `#F7F5F0` | Bottlenecks band, open Dossier sheets, Testimonials band, FAQ band, Dialogs |
-| Folder Stock | `#DFD9CC` / `#D6CFC0` | Inactive manila folder tabs, segmented switch tracks, step badges |
-| Committed Accent (Ledger Green) | `#14362B` (`#0E281F` hover) | Primary CTAs, full-bleed Proof & CTA bands, active tabs, positive states |
+| Ground (Warm Alabaster) | `#F5F4F0` | Primary page canvas, Navbar (top), Workflow Stage, Process, Archive, Footer |
+| Surface (Crisp Paper) | `#FCFBFA` | Bottlenecks band, How I Help, open Dossier sheets, Testimonials, FAQ, Dialogs |
+| Folder Stock | `#EAE8E1` / `#E0DDD4` | Inactive manila folder tabs, segmented switch tracks, step badges |
+| Brand Blue (Archival Cobalt) | `#1B3B6F` (`#132B52` hover) | Primary CTAs, full-bleed Proof & CTA bands, active tabs, positive states |
+| Soft Blueprint Wash | `#E6EEF8` (`#2E5082` subtext) | Positive status pills, verified tags, Net Proceeds highlight |
 | Ink Primary | `#141513` | Headings and primary copy on light grounds (~15:1 contrast) |
 | Ink Secondary | `#4A4943` / `#5A5850` | Body descriptions and metadata on light grounds (>7:1 contrast) |
-| Light Ink on Ledger | `#F7F5F0` / `#C9D6CE` | Headings and body copy on `#14362B` bands (>7:1 contrast) |
+| Light Ink on Brand Blue | `#F7F5F0` / `#CBD8EC` | Headings and body copy on `#1B3B6F` bands (>7:1 contrast) |
 | Signal Stamp (Terracotta) | `#B54422` | Manual/before states, pending flags, form validation errors |
 | Working App Surface | `#FFFFFF` | Daytime internal web app interface previews |
 

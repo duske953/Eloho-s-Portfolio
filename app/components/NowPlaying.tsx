@@ -48,7 +48,7 @@ export default function NowPlaying() {
             href={data.songUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 bg-[#F7F5F0] border border-[#141513]/[0.16] p-2 pr-4 rounded-full hover:border-[#14362B] transition-colors"
+            className="flex items-center gap-3 bg-[#FCFBFA] border border-[#141513]/[0.14] workflow-card p-2 pr-4 rounded-full hover:border-brand transition-colors"
           >
             <div className="relative size-9 overflow-hidden rounded-full border border-[#141513]/15 shrink-0">
               <img
@@ -60,8 +60,8 @@ export default function NowPlaying() {
 
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5">
-                <SiSpotify className="text-[#14362B] size-3" aria-hidden="true" />
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#14362B]">
+                <SiSpotify className="text-brand size-3" aria-hidden="true" />
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-brand">
                   {data.type === 'episode' ? 'Listening' : 'Now Playing'}
                 </span>
               </div>
