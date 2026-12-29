@@ -2,44 +2,89 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaGithub, FaLinkedinIn, FaPinterest } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { FileText, ArrowUpRight } from 'lucide-react';
 import Navbar from '~/components/Navbar';
 import ContactModal from '~/components/ContactModal';
 import Cta from '~/components/Cta';
+import { Reveal, RevealList, RevealItem } from '~/components/Motion';
+
+const workPrinciples = [
+  {
+    title: 'Start with the people doing the work',
+    detail:
+      'Before building anything, I sit with the staff handling the forms, spreadsheets, and approvals today so the software matches how the team works day to day.',
+  },
+  {
+    title: 'Keep communication clear and predictable',
+    detail:
+      'I explain decisions clearly, share working screens early, and keep you updated on what is done, what is next, and what needs your input.',
+  },
+  {
+    title: 'Stay reachable after rollout',
+    detail:
+      'Real edge cases appear once a team uses software every day. I stay available to fix issues and smooth out rough spots during adoption.',
+  },
+];
 
 const experience = [
   {
     company: 'Gopsal Global Limited',
     role: 'Software Developer',
+    period: 'Current role',
     context:
-      'Business support organisation working across HR, payroll, fleet administration, and related management services.',
+      'Business support organization working across HR, payroll, fleet administration, and related management services.',
     highlights: [
-      'Helped build GoFlow HR, replacing a PDF-and-email employee onboarding process with a central platform used by around 130 people across locations, reducing onboarding time by at least 35%.',
-      'Develop and maintain a multi-branch fleet management system supporting around 30 vehicles per month across Port Harcourt, Lagos, and Abuja, connecting FRSC vehicle lookups, compliance records, branch permissions, and automatic Paystack payment confirmation.',
-      'Worked on Verify / iVerify (associated with a Dangote contract) to structure employee and guarantor verification workflows, handling over 300 guarantor checks and, in a related integration, verifying over 500 employee details despite incomplete external documentation.',
-    ],
-  },
-  {
-    company: 'Banister-staff',
-    role: 'Full Stack Developer',
-    context:
-      'Platform helping households hire, manage, and pay vetted domestic workers in one place.',
-    highlights: [
-      'Migrated the company site from Tilda to a custom-built web application, contributing to a 45% increase in conversion rate.',
-      'Set up the live production site, domain routing, and automated customer email delivery.',
-      'Set up Google Analytics and Meta Ads tracking so the team had measurable visibility into user activity.',
+      {
+        text: 'Helped build GoFlow HR, replacing a PDF-and-email employee onboarding process with a central platform used by around 130 people across locations, reducing onboarding time by at least 35%.',
+        href: '/systems/goflow-hr',
+        linkLabel: 'GoFlow HR breakdown',
+      },
+      {
+        text: 'Develop and maintain a multi-branch fleet management system supporting around 30 vehicles per month across Port Harcourt, Lagos, and Abuja, connecting vehicle lookups, compliance records, branch permissions, and automatic payment confirmation.',
+        href: '/systems/gopsal-fleet',
+        linkLabel: 'Fleet system breakdown',
+      },
+      {
+        text: 'Worked on Verify to structure employee and guarantor verification workflows, processing over 300 guarantor checks and verifying over 500 employee details with structured PDF record exports.',
+        href: '/systems/verify-system',
+        linkLabel: 'Verify breakdown',
+      },
     ],
   },
   {
     company: 'Rockhills Hotel',
     role: 'Full Stack Developer',
+    period: 'Past project',
     context:
-      'Hospitality business moving from paper-based reporting to digital oversight.',
+      'Hospitality business moving from paper-based shift reporting to central management oversight.',
     highlights: [
-      'Replaced scattered paper bookkeeping with a centralised digital management dashboard.',
-      'Brought financial performance (approx. NGN 51M revenue and NGN 41M net proceeds tracked) into clear views management could review and approve from a phone.',
-      'Created traceable daily records to reduce blind spots across shifts.',
+      {
+        text: 'Replaced scattered paper bookkeeping with a central management dashboard built for daily review.',
+        href: '/systems/rockhills-dashboard',
+        linkLabel: 'Rockhills breakdown',
+      },
+      {
+        text: 'Brought financial figures (approx. NGN 51M revenue and NGN 41M net proceeds tracked) into clear views management could review and approve from a phone.',
+      },
+      {
+        text: 'Created traceable daily records across shifts to cut blind spots in daily reporting.',
+      },
+    ],
+  },
+  {
+    company: 'Banister-staff',
+    role: 'Full Stack Developer',
+    period: 'Past project',
+    context:
+      'Platform helping households hire, manage, and pay vetted domestic workers in one place.',
+    highlights: [
+      {
+        text: 'Replaced an off-the-shelf website builder with a custom web application, contributing to a 45% increase in conversion rate.',
+      },
+      {
+        text: 'Set up the live site, automated customer email delivery, and visitor activity reporting so the team had measurable visibility into how people used the platform.',
+      },
     ],
   },
 ];
@@ -55,56 +100,49 @@ const socialLinks = [
     href: 'https://github.com/duske953',
     icon: FaGithub,
   },
-  {
-    name: 'Pinterest',
-    href: 'https://www.pinterest.com/Eloho_ken/',
-    icon: FaPinterest,
-  },
 ];
 
 export default function AboutMePage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 sm:pt-36">
+      <main id="top" className="pt-28 sm:pt-36">
         {/* Intro */}
-        <section className="pb-20 sm:pb-24 border-b border-[#141513]/[0.14]">
+        <section className="section-rails bg-[#F5F4F0] pb-20 sm:pb-24 border-b border-[#141513]/[0.12]">
           <div className="dossier-container">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               <div className="lg:col-span-7 space-y-6">
                 <h1 className="display-h1">Eloho Kennedy</h1>
                 <p className="text-lg sm:text-xl text-[#141513] font-medium leading-relaxed">
-                  Software developer turning manual, paper-based, and fragmented
-                  business processes into unified internal web applications.
+                  Software developer building internal web applications that
+                  replace slow manual workflows.
                 </p>
                 <div className="space-y-4 text-base text-[#4A4943] leading-[1.7]">
                   <p>
-                    I started learning software development in 2020 with Python
-                    before moving into web applications. Over the past three
-                    plus years, most of my work has been on internal software
-                    used by real teams: HR onboarding, multi-branch fleet
-                    administration, employee and guarantor verification, and
-                    hotel reporting.
+                    Over the past three years, my work has centered on internal
+                    software used by real teams every day: HR onboarding,
+                    multi-branch fleet administration, employee and guarantor
+                    verification, and hotel reporting.
                   </p>
                   <p>
-                    At first those projects looked like separate jobs in
-                    different industries. Stepping back, the pattern was clear.
-                    Each one required understanding how people currently work,
-                    finding where information gets scattered, and building one
-                    structured system that brings records, permissions, and
-                    visibility together.
+                    Those projects sit in different industries, yet the core
+                    challenge is always the same. People spend hours chasing
+                    updates across spreadsheets, paper notebooks, and chat
+                    threads. I map how the work moves today, spot where handoffs
+                    stall, and build structured web software that brings daily
+                    records and oversight together.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <ContactModal
                     btnText="Get in Touch"
-                    className="bg-[#14362B] hover:bg-[#0E281F] text-[#F7F5F0] rounded-lg px-5 py-2.5 h-auto text-sm font-medium border-none shadow-none"
+                    className="bg-brand hover:bg-brand-deep text-[#FCFBFA] rounded-full px-6 py-2.5 h-auto text-sm font-semibold border-none shadow-none"
                   />
                   <Link
                     href="/Eloho Kennedy's resume.pdf"
                     target="_blank"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#141513]/20 bg-[#F7F5F0] hover:bg-white px-5 py-2.5 text-sm font-medium text-[#141513] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#141513]/20 bg-[#FCFBFA] hover:bg-white px-5 py-2.5 text-sm font-medium text-[#141513] transition-colors"
                   >
                     <FileText className="size-4" aria-hidden="true" />
                     Download Resume
@@ -113,7 +151,7 @@ export default function AboutMePage() {
               </div>
 
               <div className="lg:col-span-5 space-y-4">
-                <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-[#141513]/[0.16] bg-[#DFD9CC]">
+                <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-[#141513]/[0.16] bg-[#EAE8E1]">
                   <Image
                     src="/Eloho's profile.png"
                     alt="Eloho Kennedy"
@@ -136,7 +174,7 @@ export default function AboutMePage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={link.name}
-                        className="hover:text-[#14362B] transition-colors"
+                        className="hover:text-brand transition-colors"
                       >
                         <link.icon className="size-4" aria-hidden="true" />
                       </a>
@@ -148,14 +186,73 @@ export default function AboutMePage() {
           </div>
         </section>
 
-        {/* Experience */}
-        <section className="bg-[#F7F5F0] py-20 sm:py-24 border-b border-[#141513]/[0.14]">
-          <div className="dossier-container space-y-12">
-            <div className="max-w-2xl">
-              <h2 className="display-h2">
-                Where I have built and supported business software.
-              </h2>
+        {/* How I work with teams + social proof */}
+        <section className="section-rails bg-[#FCFBFA] py-20 sm:py-24 border-b border-[#141513]/[0.12]">
+          <div className="dossier-container space-y-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div className="lg:col-span-7">
+                <h2 className="display-h2">
+                  How I work <span className="text-[#646159]">with teams.</span>
+                </h2>
+              </div>
+              <p className="lg:col-span-5 text-base text-[#4A4943] leading-relaxed">
+                Good internal software depends as much on clear communication
+                and rollout support as on the screens themselves.
+              </p>
             </div>
+
+            <RevealList className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-[#141513]/[0.14]">
+              {workPrinciples.map((item) => (
+                <RevealItem key={item.title} className="space-y-2.5">
+                  <h3 className="font-display font-semibold text-xl text-[#141513] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#4A4943] leading-relaxed">
+                    {item.detail}
+                  </p>
+                </RevealItem>
+              ))}
+            </RevealList>
+
+            <Reveal>
+              <figure className="pt-8 border-t border-[#141513]/[0.14] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <blockquote className="lg:col-span-9 font-display text-xl sm:text-2xl text-[#141513] leading-snug">
+                &ldquo;Working with Eloho Kennedy was a smooth experience. He is
+                reliable, takes initiative, and handles challenges calmly.
+                Communication was clear throughout, and he genuinely cares
+                about delivering a good outcome.&rdquo;
+              </blockquote>
+              <figcaption className="lg:col-span-3 flex items-center gap-3 lg:justify-end">
+                <img
+                  src="/testimonials/Ksenija.jpeg"
+                  alt="Ksenia Vjazni"
+                  className="size-11 rounded-full object-cover border border-[#141513]/15 shrink-0"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-[#141513]">
+                    Ksenia Vjazni
+                  </p>
+                  <p className="text-xs text-[#4A4943]">
+                    Fractional COO &amp; Business Architect
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className="section-rails bg-[#F5F4F0] py-20 sm:py-24 border-b border-[#141513]/[0.12]">
+          <div className="dossier-container space-y-12">
+            <Reveal className="max-w-2xl">
+              <h2 className="display-h2">
+                Where I have built and{' '}
+                <span className="text-[#646159]">
+                  supported business software.
+                </span>
+              </h2>
+            </Reveal>
 
             <div className="divide-y divide-[#141513]/[0.14] border-t border-b border-[#141513]/[0.14]">
               {experience.map((item) => (
@@ -164,10 +261,21 @@ export default function AboutMePage() {
                   className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
                 >
                   <div className="lg:col-span-4 space-y-2">
-                    <h3 className="font-display font-semibold text-2xl text-[#141513]">
-                      {item.company}
-                    </h3>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#14362B]">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-display font-semibold text-2xl text-[#141513]">
+                        {item.company}
+                      </h3>
+                      <span
+                        className={
+                          item.period === 'Current role'
+                            ? 'text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-tint text-brand'
+                            : 'text-[11px] font-medium px-2 py-0.5 rounded bg-[#EAE8E1] text-[#4A4943]'
+                        }
+                      >
+                        {item.period}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                       {item.role}
                     </p>
                     <p className="text-sm text-[#4A4943] leading-relaxed">
@@ -175,40 +283,47 @@ export default function AboutMePage() {
                     </p>
                   </div>
 
-                  <ul className="lg:col-span-8 space-y-3.5">
+                  <ul className="lg:col-span-8 space-y-4">
                     {item.highlights.map((point) => (
                       <li
-                        key={point}
+                        key={point.text}
                         className="flex gap-3 text-sm sm:text-base text-[#2E2D29] leading-relaxed"
                       >
-                        <span className="font-semibold text-[#14362B]">·</span>
-                        <span>{point}</span>
+                        <span className="font-semibold text-brand">·</span>
+                        <div className="space-y-1">
+                          <p>{point.text}</p>
+                          {'href' in point && point.href && (
+                            <Link
+                              href={point.href}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:text-brand-deep underline decoration-brand/40 hover:decoration-brand"
+                            >
+                              <span>{point.linkLabel}</span>
+                              <ArrowUpRight
+                                className="size-3.5"
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          )}
+                        </div>
                       </li>
                     ))}
                   </ul>
                 </article>
               ))}
             </div>
-
-            <div>
-              <Link
-                href="/#proof"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#14362B] hover:text-[#0E281F] underline decoration-[#14362B]/40 hover:decoration-[#14362B]"
-              >
-                Explore the four live system breakdowns
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
           </div>
         </section>
 
-        {/* Education */}
-        <section className="bg-[#ECE8DF] py-20 sm:py-24 border-b border-[#141513]/[0.14]">
-          <div className="dossier-container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Education & Beyond the Screen */}
+        <section className="section-rails bg-[#FCFBFA] py-20 sm:py-24">
+          <div className="dossier-container space-y-16">
+            <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-3">
                 <h2 className="display-h2">
-                  Engineering roots, applied to business systems.
+                  Engineering roots,{' '}
+                  <span className="text-[#646159]">
+                    applied to daily operations.
+                  </span>
                 </h2>
                 <p className="text-sm sm:text-base text-[#4A4943] leading-relaxed">
                   Studying engineering shaped how I break down problems: look at
@@ -217,12 +332,12 @@ export default function AboutMePage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-7 paper-sheet p-7 sm:p-8 flex flex-col sm:flex-row justify-between items-start gap-6">
+              <div className="lg:col-span-7 rounded-2xl bg-[#F5F4F0] border border-[#141513]/[0.12] p-7 sm:p-8 flex flex-col sm:flex-row justify-between items-start gap-6">
                 <div className="space-y-1.5">
                   <h3 className="font-display font-semibold text-2xl text-[#141513]">
                     University of Benin
                   </h3>
-                  <p className="text-sm font-medium text-[#14362B]">
+                  <p className="text-sm font-medium text-brand">
                     Bachelor of Engineering (B.Eng), Electrical/Electronics
                     Engineering
                   </p>
@@ -234,45 +349,39 @@ export default function AboutMePage() {
                   2019 - 2025
                 </span>
               </div>
-            </div>
-          </div>
-        </section>
+            </Reveal>
 
-        {/* Beyond the Screen */}
-        <section className="bg-[#F7F5F0] py-20 sm:py-24">
-          <div className="dossier-container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <Reveal className="pt-12 border-t border-[#141513]/[0.14] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-5">
-                <h2 className="display-h2">Beyond the screen</h2>
+                <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#141513] tracking-[-0.02em]">
+                  Beyond the screen
+                </h2>
               </div>
 
-              <div className="lg:col-span-7 space-y-4 text-base text-[#4A4943] leading-[1.7]">
+              <div className="lg:col-span-7 space-y-3 text-sm sm:text-base text-[#4A4943] leading-relaxed">
                 <p>
-                  When I am off the clock, I keep things pretty laid back. I
-                  enjoy listening to podcasts closely, especially Mel Robbins.
-                </p>
-                <p>
-                  Music is usually country or reggae. For movies, I am a big
-                  horror fan and prefer watching them at night when the mood is
+                  Off the clock, I keep things laid back. I listen to podcasts
+                  closely (especially Mel Robbins), put on country or reggae
+                  music, and watch horror movies at night when the mood is
                   right.
                 </p>
                 <p>
                   On weekends, football takes over. I support Manchester City,
                   and following Pep Guardiola&apos;s teams since 2016 has been
-                  one of the easiest ways to switch off from work.
+                  one of my favorite ways to switch off from work.
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         <Cta
           heading="Want to work together or discuss a role?"
-          description="Send a short note and I will get back to you within one business day."
+          description="Send a short note about your team, open role, or manual workflow. I reply within one business day."
         >
           <ContactModal
             btnText="Send a Message"
-            className="bg-[#ECE8DF] hover:bg-[#F7F5F0] text-[#141513] rounded-lg px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
+            className="bg-[#FCFBFA] hover:bg-white text-[#141513] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
           />
         </Cta>
       </main>

@@ -7,6 +7,7 @@ import Cta from '~/components/Cta';
 import ContactModal from '~/components/ContactModal';
 import SystemUiPreview from '~/components/SystemUiPreview';
 import { businessSystems } from '~/data/systems';
+import { DEFAULT_OG_IMAGES } from '~/lib/seo';
 
 export function generateStaticParams() {
   return businessSystems.map((system) => ({
@@ -32,6 +33,7 @@ export async function generateMetadata({
       title: `${project.name} | ${project.category}`,
       description: project.oneLiner,
       url: `https://eloho.dev/systems/${project.slug}`,
+      images: DEFAULT_OG_IMAGES,
     },
   };
 }
@@ -54,7 +56,7 @@ export default async function SystemDetailPage({
   return (
     <>
       <Navbar />
-      <main className="pt-28 sm:pt-36">
+      <main id="top" className="section-rails bg-[#F5F4F0] pt-28 sm:pt-36">
         <article className="dossier-container space-y-14 pb-20">
           <div>
             <Link
@@ -62,14 +64,14 @@ export default async function SystemDetailPage({
               className="inline-flex items-center gap-2 text-sm font-medium text-[#4A4943] hover:text-[#141513] transition-colors"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back to proof dossiers
+              Back to selected work
             </Link>
           </div>
 
           <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end border-b border-[#141513]/[0.16] pb-12">
             <div className="lg:col-span-8 space-y-4">
               <h1 className="display-h1">{project.name}</h1>
-              <p className="text-sm font-semibold text-[#14362B]">
+              <p className="text-sm font-semibold text-brand">
                 {project.framing} · {project.category}
               </p>
               <p className="text-lg sm:text-xl text-[#4A4943] leading-relaxed max-w-2xl">
@@ -81,7 +83,7 @@ export default async function SystemDetailPage({
               <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5850]">
                 Reported outcome
               </p>
-              <p className="font-display font-semibold text-4xl text-[#14362B] tabular-data">
+              <p className="font-display font-semibold text-4xl text-brand tabular-data">
                 {metricDisplay}
               </p>
               <p className="text-sm font-medium text-[#141513]">
@@ -140,7 +142,7 @@ export default async function SystemDetailPage({
                       key={point}
                       className="flex gap-3 text-base text-[#141513] leading-relaxed"
                     >
-                      <span className="font-semibold text-[#14362B]">+</span>
+                      <span className="font-semibold text-brand">+</span>
                       <span>{point}</span>
                     </li>
                   ))}
@@ -157,7 +159,7 @@ export default async function SystemDetailPage({
                       key={point}
                       className="flex gap-3 text-base text-[#2E2D29] leading-relaxed"
                     >
-                      <span className="font-semibold text-[#14362B]">·</span>
+                      <span className="font-semibold text-brand">·</span>
                       <span>{point}</span>
                     </li>
                   ))}
@@ -181,7 +183,7 @@ export default async function SystemDetailPage({
               </section>
 
               <section className="paper-sheet p-7 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#14362B]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                   Key lesson
                 </p>
                 <p className="font-display font-medium text-xl sm:text-2xl text-[#141513] leading-snug">
@@ -215,11 +217,11 @@ export default async function SystemDetailPage({
 
               <div className="pt-5 space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5850]">
-                  Next dossier
+                  Next case study
                 </p>
                 <Link
                   href={`/systems/${nextProject.slug}`}
-                  className="group flex items-center justify-between gap-3 text-[#141513] hover:text-[#14362B] transition-colors"
+                  className="group flex items-center justify-between gap-3 text-[#141513] hover:text-brand transition-colors"
                 >
                   <div>
                     <p className="font-display font-semibold text-xl">
@@ -245,7 +247,7 @@ export default async function SystemDetailPage({
         >
           <ContactModal
             btnText="Get in Touch"
-            className="bg-[#ECE8DF] hover:bg-[#F7F5F0] text-[#141513] rounded-lg px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
+            className="bg-[#FCFBFA] hover:bg-white text-[#141513] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
           />
         </Cta>
       </main>

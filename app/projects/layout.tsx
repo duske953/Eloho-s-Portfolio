@@ -7,10 +7,8 @@ export default function ProjectsLayout({
 }) {
   return (
     <>
-      <Navbar className="" />
-      <main className="section-container">
-        {children}
-      </main>
+      <Navbar />
+      <main id="top">{children}</main>
     </>
   );
 }
