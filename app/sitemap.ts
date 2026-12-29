@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.eloho.dev';
+  const baseUrl = 'https://eloho.dev';
   return [
     {
       url: baseUrl,

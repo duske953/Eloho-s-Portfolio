@@ -13,6 +13,7 @@ import {
   JetBrains_Mono,
 } from 'next/font/google';
 import NowPlaying from './components/NowPlaying';
+import CommandPalette from './components/CommandPalette';
 import Maintenance from './components/Maintenance';
 
 const bricolage = Bricolage_Grotesque({
@@ -37,40 +38,63 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    'Eloho Kennedy | Building Internal Web Applications That Replace Manual Workflows',
+  title: 'Eloho Kennedy | Building Internal Web Applications',
   description:
-    'Software developer building internal web applications that replace manual workflows across HR onboarding, fleet administration, verification, and operational reporting.',
+    'Software developer building internal web applications that replace manual workflows, shared spreadsheets, and slow paper or email handoffs.',
   keywords:
-    'Eloho Kennedy, Software Developer, Internal Web Applications, Business Systems Developer, Workflow Automation, Process Digitisation, Full Stack Developer',
-  authors: [{ name: 'Eloho Kennedy' }],
+    'Eloho Kennedy, Software Developer, Internal Web Applications, Manual Workflow Replacement, Internal Tools Developer, Full Stack Developer',
+  authors: [{ name: 'Eloho Kennedy', url: 'https://eloho.dev' }],
   metadataBase: new URL('https://eloho.dev'),
-  manifest: '/favicon/site.webmanifest',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title:
-      'Eloho Kennedy | Building Internal Web Applications That Replace Manual Workflows',
+    title: 'Eloho Kennedy | Building Internal Web Applications',
     description:
-      'Software developer building internal web applications that replace manual workflows across HR, fleet management, verification, and operational reporting.',
+      'Software developer building internal web applications that replace manual workflows, shared spreadsheets, and slow paper or email handoffs.',
+    url: 'https://eloho.dev',
     siteName: 'eloho.dev',
-    images: [
-      {
-        url: '/Eloho-OG.png',
-        width: 1200,
-        height: 630,
-        alt: 'Eloho Kennedy - Business Systems Developer',
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Eloho Kennedy | Business Systems Developer',
+    title: 'Eloho Kennedy | Building Internal Web Applications',
     description:
-      'Building internal web applications that replace manual workflows.',
-    images: ['/Eloho-OG.png'],
+      'Software developer building internal web applications that replace manual workflows.',
     creator: '@elohokennedy',
   },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Eloho Kennedy',
+      url: 'https://eloho.dev',
+      jobTitle: 'Software Developer',
+      description:
+        'Software developer building internal web applications that replace manual workflows.',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Gopsal Global Limited',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'University of Benin',
+      },
+      sameAs: [
+        'https://linkedin.com/in/eloho-kennedy-65b731139',
+        'https://github.com/duske953',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Eloho Kennedy',
+      url: 'https://eloho.dev',
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -92,8 +116,12 @@ export default async function RootLayout({
       <head>
         <GoogleTagManager gtmId="GTM-5W8WTZ8S" />
         <meta name="apple-mobile-web-app-title" content="Eloho Kennedy" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
-      <body className="font-sans bg-[#ECE8DF] text-[#141513] min-h-screen flex flex-col">
+      <body className="font-sans bg-[#F5F4F0] text-[#141513] min-h-screen flex flex-col">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
@@ -111,6 +139,7 @@ export default async function RootLayout({
                 theme="light"
               />
               <NowPlaying />
+              <CommandPalette />
               <Footer />
               <BottomNavBar />
             </ClientProviders>
