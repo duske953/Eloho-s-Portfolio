@@ -8,13 +8,14 @@ export default function WorkflowStage() {
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <h2 className="display-h2">
-              How manual work becomes{' '}
-              <span className="text-[#646159]">one clear workflow.</span>
+              From chasing updates{' '}
+              <span className="text-[#646159]">to clear daily control.</span>
             </h2>
           </div>
           <p className="lg:col-span-5 text-base text-[#4A4943] leading-relaxed">
-            Every manual process follows the same shift into structured software
-            for staff, managers, and leadership.
+            See how replacing manual handoffs gives staff simpler daily entry,
+            managers fewer follow-ups, and directors live operational
+            visibility.
           </p>
         </Reveal>
 

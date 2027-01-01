@@ -284,10 +284,9 @@ export default function ContactModal({
                   Talk through your workflow
                 </DialogTitle>
                 <DialogDescription className="text-sm text-[#4A4943] leading-relaxed">
-                  Describe the manual process or operational bottleneck your
-                  team is dealing with. I reply within one business day with how
-                  I would approach it, or let you know if a simpler tool is
-                  enough.
+                  Send a short note about the manual workflow slowing your team
+                  down. I reply within one business day to set up a 20 to 30
+                  minute walkthrough call and scope one bottleneck first.
                 </DialogDescription>
               </DialogHeader>
 

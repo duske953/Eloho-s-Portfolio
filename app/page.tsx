@@ -35,8 +35,8 @@ export default function Home() {
         <Faq />
 
         <Cta
-          heading="Need someone to build or fix an internal system?"
-          description="Send a short note about the manual workflow slowing your team down. I reply within one business day with clear next steps."
+          heading="Ready to replace one manual bottleneck?"
+          description="Send a short note about how your team runs the process today. I reply within one business day to schedule a 20 to 30 minute workflow walkthrough and scope one clear first step."
         >
           <ContactModal
             btnText="Talk Through Your Workflow"

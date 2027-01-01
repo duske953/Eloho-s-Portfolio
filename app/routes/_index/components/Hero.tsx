@@ -127,19 +127,20 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative section-rails bg-[#F5F4F0] pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-[#141513]/[0.12]">
+    <section className="relative section-rails bg-[#F5F4F0] pt-24 sm:pt-28 pb-16 sm:pb-24 border-b border-[#141513]/[0.12]">
       <div className="dossier-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
           {/* Left: Offer + direct action (no kicker/eyebrow above H1) */}
-          <div className="lg:col-span-6 space-y-7">
+          <div className="lg:col-span-6 space-y-5">
             <h1 className="display-h1">
               Replace the spreadsheets and email threads{' '}
               <span className="text-[#646159]">slowing your team down.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#4A4943] leading-[1.65] max-w-xl">
-              I build internal web applications around how your staff work, so
-              records, approvals, and daily figures stay in one place.
+            <p className="text-base sm:text-lg text-[#4A4943] leading-[1.6] max-w-xl">
+              For managing directors and operations managers done with chasing
+              updates across messages and copies. I build internal web
+              applications so approvals move faster and nothing gets missed.
             </p>
 
             <div className="space-y-2.5 pt-1">
@@ -158,8 +159,8 @@ export default function Hero() {
                 </Link>
               </div>
               <p className="text-xs text-[#5A5850]">
-                I reply within one business day with a straight take on your
-                workflow.
+                Starts with a short note, then a 20 to 30 minute walkthrough
+                call to scope one bottleneck first.
               </p>
             </div>
           </div>

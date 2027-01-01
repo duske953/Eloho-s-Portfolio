@@ -5,33 +5,33 @@ import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
 
 const capabilities = [
   {
-    title: 'Move manual handoffs into one clear workflow',
+    title: 'Stop losing manager hours to status chasing',
     outcome:
-      'Your team submits requests and files in one place. Everyone sees their next step, and managers know immediately what is done and what is waiting.',
+      'Staff submit requests and files directly, everyone sees their next step, and managers know right away what is complete and what is held up.',
     qualifier: '(Without needing a detailed brief up front.)',
     proofLabel: 'HR Onboarding Portal · 35%+ faster onboarding',
     proofHref: '/systems/hr-onboarding',
   },
   {
-    title: 'Keep your whole team on one shared record',
+    title: 'End duplicate data entry and conflicting spreadsheets',
     outcome:
-      'Everyone works from the same up-to-date information under clear role permissions. You stop reconciling conflicting spreadsheets or asking three people for the latest numbers.',
+      'Everyone works from current records under role-based permissions. Your team stops re-typing entries across copies or reconciling different versions at the end of the week.',
     qualifier: '(Even when staff work across different cities or branches.)',
     proofLabel: 'Fleet Operations · 3 cities on one system',
     proofHref: '/systems/fleet-operations',
   },
   {
-    title: 'Automate repetitive checks and connect outside services',
+    title: 'Catch errors before they turn into cleanup work',
     outcome:
-      'Routine confirmations, record lookups, and standard document generation run automatically inside your workflow. Your staff focus on decisions that need human judgment.',
+      'Routine confirmations, record lookups, and standard document generation run inside the workflow so copying mistakes stop slipping into records.',
     qualifier: '(While keeping approvals and oversight with your managers.)',
     proofLabel: 'Verification Portal · 500+ & 300+ checks',
     proofHref: '/systems/verification-portal',
   },
   {
-    title: 'Give leadership a clear daily view of operations',
+    title: 'See daily operational and financial numbers without waiting',
     outcome:
-      'When key numbers sit in notebooks or scattered files, decisions wait on manual summaries. I turn operational records into live reports leadership can review and approve anytime.',
+      'Instead of waiting days for manual summaries compiled from notebooks or folders, managing directors review live totals and approve reports anytime.',
     qualifier: '(Even if daily records currently sit on paper or across folders.)',
     proofLabel: 'Operations Dashboard · NGN 51M+ tracked',
     proofHref: '/systems/operations-dashboard',
@@ -48,13 +48,16 @@ export default function HowIHelp() {
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <h2 className="display-h2">
-              How I can help <span className="text-[#646159]">your team.</span>
+              What changes for{' '}
+              <span className="text-[#646159]">
+                your managers and directors.
+              </span>
             </h2>
           </div>
           <p className="lg:col-span-5 text-base text-[#4A4943] leading-relaxed">
-            I turn repetitive, error-prone manual work into internal software
-            your staff can pick up quickly, so daily operations run faster with
-            fewer mistakes.
+            Built for managing directors and operations managers who want faster
+            handoffs, fewer errors, and daily figures they can act on without
+            waiting for manual summaries.
           </p>
         </Reveal>
 
@@ -94,17 +97,16 @@ export default function HowIHelp() {
           ))}
         </RevealList>
 
-        {/* Single focused callout for founders and operations leads */}
+        {/* Single focused callout for managing directors and operations managers */}
         <Reveal className="rounded-[22px] overflow-hidden border border-[#141513]/[0.12] bg-brand text-[#F7F5F0] p-8 sm:p-10 lg:p-12 workflow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-4">
             <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#F7F5F0] leading-tight">
-              Bring the spreadsheets, paper logs, or manual tracking slowing
-              your team down.
+              Start with the one bottleneck costing your managers the most time.
             </h3>
             <p className="text-sm sm:text-base text-brand-on-dark leading-relaxed max-w-2xl">
-              I map how the work moves today, build a web application your staff
-              can use with minimal training, and stay available to support
-              rollout as your team adopts it.
+              Send a short note about how the work moves today. We hop on a 20
+              to 30 minute walkthrough call and scope one focused workflow first
+              before committing to anything larger.
             </p>
           </div>
           <div className="lg:col-span-4 lg:text-right">

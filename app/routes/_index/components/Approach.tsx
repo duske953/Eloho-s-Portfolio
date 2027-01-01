@@ -4,21 +4,21 @@ import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
 const processSteps = [
   {
     step: 'Step 1',
-    title: 'Map how your team works today',
+    title: '20 to 30 minute workflow walkthrough',
     description:
-      'We walk through the spreadsheets, forms, approvals, and handoffs your staff use now so nothing important gets missed.',
+      'After your note, we walk through how your staff handle the process today across spreadsheets, email, or chat. No detailed spec needed up front.',
   },
   {
     step: 'Step 2',
-    title: 'Agree on records, permissions, and scope',
+    title: 'Scope one bottleneck first',
     description:
-      'We define who can view, edit, or approve each step, and separate tasks that should run automatically from decisions people should keep.',
+      'You get a clear plan for fixing the highest-friction workflow first, defining only the screens, records, and permissions your team needs.',
   },
   {
     step: 'Step 3',
-    title: 'Review working progress early',
+    title: 'Review working screens in stages',
     description:
-      'You test working screens early, while there is still time for feedback from the people who will use them every day.',
+      'Your non-technical staff test working screens early while daily operations keep running, instead of a risky all-at-once switch.',
   },
   {
     step: 'Step 4',
@@ -32,7 +32,7 @@ const customFitItems = [
   'Daily work depends on repeated handoffs across email, chat, paper, or separate spreadsheets.',
   'Different roles need clear rules on who can submit, view, edit, or approve records.',
   'Leadership needs current operational or financial figures without waiting for manual summaries.',
-  'Standard off-the-shelf tools do not match how your team runs the process.',
+  'Heavy ERPs and off-the-shelf tools do not match how your team runs the process.',
 ];
 
 const simplerToolItems = [
