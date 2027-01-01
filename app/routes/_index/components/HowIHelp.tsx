@@ -5,9 +5,9 @@ import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
 
 const capabilities = [
   {
-    title: 'Stop losing manager hours to status chasing',
+    title: 'Stop losing hours every week to status chasing',
     outcome:
-      'Staff submit requests and files directly, everyone sees their next step, and managers know right away what is complete and what is held up.',
+      'Staff submit requests and files directly, everyone sees their next step, and you see right away what is complete and what is held up.',
     qualifier: '(Without needing a detailed brief up front.)',
     proofLabel: 'HR Onboarding Portal · 35%+ faster onboarding',
     proofHref: '/systems/hr-onboarding',
@@ -24,14 +24,14 @@ const capabilities = [
     title: 'Catch errors before they turn into cleanup work',
     outcome:
       'Routine confirmations, record lookups, and standard document generation run inside the workflow so copying mistakes stop slipping into records.',
-    qualifier: '(While keeping approvals and oversight with your managers.)',
+    qualifier: '(While keeping approvals and final calls with you.)',
     proofLabel: 'Verification Portal · 500+ & 300+ checks',
     proofHref: '/systems/verification-portal',
   },
   {
     title: 'See daily operational and financial numbers without waiting',
     outcome:
-      'Instead of waiting days for manual summaries compiled from notebooks or folders, managing directors review live totals and approve reports anytime.',
+      'Instead of waiting days for manual summaries compiled from notebooks or folders, you review live totals and approve reports anytime.',
     qualifier: '(Even if daily records currently sit on paper or across folders.)',
     proofLabel: 'Operations Dashboard · NGN 51M+ tracked',
     proofHref: '/systems/operations-dashboard',
@@ -48,15 +48,13 @@ export default function HowIHelp() {
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <h2 className="display-h2">
-              What changes for{' '}
-              <span className="text-[#646159]">
-                your managers and directors.
-              </span>
+              What changes in{' '}
+              <span className="text-[#646159]">your daily operations.</span>
             </h2>
           </div>
           <p className="lg:col-span-5 text-base text-[#4A4943] leading-relaxed">
             Built for managing directors and operations managers who want faster
-            handoffs, fewer errors, and daily figures they can act on without
+            handoffs, fewer errors, and daily figures you can act on without
             waiting for manual summaries.
           </p>
         </Reveal>
@@ -101,7 +99,8 @@ export default function HowIHelp() {
         <Reveal className="rounded-[22px] overflow-hidden border border-[#141513]/[0.12] bg-brand text-[#F7F5F0] p-8 sm:p-10 lg:p-12 workflow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-4">
             <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#F7F5F0] leading-tight">
-              Start with the one bottleneck costing your managers the most time.
+              Start with the one bottleneck costing you and your team the most
+              time.
             </h3>
             <p className="text-sm sm:text-base text-brand-on-dark leading-relaxed max-w-2xl">
               Send a short note about how the work moves today. We hop on a 20

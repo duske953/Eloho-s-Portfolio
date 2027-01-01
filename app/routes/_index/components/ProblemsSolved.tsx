@@ -12,7 +12,7 @@ const bottlenecks = [
     description:
       'Requests and files bounce between email and WhatsApp messages. When something stalls, nobody sees who holds the next step without digging through old threads.',
     consequence:
-      'Managers lose hours every week chasing status updates instead of running operations.',
+      'You lose hours every week chasing status updates instead of running operations.',
     beforeBadge: 'Manual · Inbox',
     afterBadge: 'One queue',
   },
@@ -35,11 +35,11 @@ const bottlenecks = [
     afterBadge: 'Automated check',
   },
   {
-    title: 'Leadership waits for numbers that already exist',
+    title: 'You wait for numbers that already exist',
     description:
       'The daily figures already sit on paper or across separate folders, yet getting a straight answer still means waiting for someone to pull a manual summary together.',
     consequence:
-      'Managing directors wait days for operational and financial numbers needed to make timely calls.',
+      'You wait days for operational and financial numbers needed to make timely calls.',
     beforeBadge: 'Delayed figures',
     afterBadge: 'Live view',
   },
@@ -47,7 +47,7 @@ const bottlenecks = [
 
 const approachComparison = [
   {
-    option: 'Buying a heavy ERP',
+    option: 'Buying an ERP or all-in-one software',
     detail:
       'Rigid, expensive platforms charge for modules your team never touches and take months of training. Staff often work around them and fall back to spreadsheets and chat.',
     featured: false,
@@ -81,9 +81,9 @@ export default function ProblemsSolved() {
             </h2>
             <p className="text-base text-[#4A4943] leading-[1.65]">
               Manual tools work early on. Once daily volume grows, staying with
-              them costs your business paid hours lost to rework, managers
-              pulled into chasing updates, and leadership waiting days for
-              numbers that already exist.
+              them costs your business paid hours lost to rework, pulls you into
+              chasing updates, and leaves you waiting days for numbers that
+              already exist.
             </p>
             <div className="pt-4 border-t border-[#141513]/[0.12] space-y-1.5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#B54422]">
@@ -92,8 +92,7 @@ export default function ProblemsSolved() {
               <p className="text-sm text-[#4A4943] leading-relaxed">
                 Every month the process stays in chat and spreadsheets, new
                 staff inherit the same workarounds, copying errors repeat, and
-                more of your managers&apos; week disappears into manual
-                follow-ups.
+                more of your week disappears into manual follow-ups.
               </p>
             </div>
           </Reveal>

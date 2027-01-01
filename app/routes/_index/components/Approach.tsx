@@ -31,7 +31,7 @@ const processSteps = [
 const customFitItems = [
   'Daily work depends on repeated handoffs across email, chat, paper, or separate spreadsheets.',
   'Different roles need clear rules on who can submit, view, edit, or approve records.',
-  'Leadership needs current operational or financial figures without waiting for manual summaries.',
+  'You need current operational or financial figures without waiting for manual summaries.',
   'Heavy ERPs and off-the-shelf tools do not match how your team runs the process.',
 ];
 
