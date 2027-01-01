@@ -252,10 +252,10 @@ export default async function SystemDetailPage({
 
         <Cta
           heading="Want to replace a similar manual workflow in your business?"
-          description="Send a short note about your team, open role, or operational process. I reply within one business day."
+          description="Send a short note about your team and operational process. I reply within one business day with clear next steps."
         >
           <ContactModal
-            btnText="Get in Touch"
+            btnText="Talk Through Your Workflow"
             className="bg-[#FCFBFA] hover:bg-white text-[#141513] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
           />
         </Cta>

@@ -36,10 +36,10 @@ export default function Home() {
 
         <Cta
           heading="Need someone to build or fix an internal system?"
-          description="Send a short note about your team, open role, or manual workflow. I reply within one business day."
+          description="Send a short note about the manual workflow slowing your team down. I reply within one business day with clear next steps."
         >
           <ContactModal
-            btnText="Send a Message"
+            btnText="Talk Through Your Workflow"
             className="bg-[#FCFBFA] hover:bg-white text-[#141513] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
           />
           <Link

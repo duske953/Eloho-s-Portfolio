@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   Compass,
-  FileText,
   FolderOpen,
   Mail,
   Search,
@@ -76,9 +75,9 @@ const commandItems: CommandItem[] = [
   {
     id: 'how-i-help',
     label: 'How I Can Help',
-    hint: 'Capabilities & hiring / founder paths',
+    hint: 'Capabilities & workflow outcomes',
     group: 'Pages & Sections',
-    keywords: 'help services capabilities hiring founders',
+    keywords: 'help services capabilities founders operations workflow',
     action: 'route',
     href: '/#how-i-help',
   },
@@ -111,20 +110,11 @@ const commandItems: CommandItem[] = [
   },
   {
     id: 'contact',
-    label: 'Send a Message',
+    label: 'Talk Through Your Workflow',
     hint: 'Replies within one business day',
     group: 'Actions',
-    keywords: 'contact email message hire project role talk',
+    keywords: 'contact email message project workflow talk',
     action: 'contact',
-  },
-  {
-    id: 'resume',
-    label: 'Download Resume (PDF)',
-    hint: 'Opens in a new tab',
-    group: 'Actions',
-    keywords: 'resume cv pdf download',
-    action: 'external',
-    href: "/Eloho Kennedy's resume.pdf",
   },
   {
     id: 'linkedin',
@@ -240,7 +230,6 @@ export default function CommandPalette() {
   const getIcon = (item: CommandItem) => {
     if (item.group === 'Selected Work') return FolderOpen;
     if (item.action === 'contact') return Mail;
-    if (item.id === 'resume') return FileText;
     if (item.action === 'external') return ExternalLink;
     return Compass;
   };

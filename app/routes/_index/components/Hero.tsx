@@ -10,7 +10,6 @@ import {
 } from 'motion/react';
 import {
   ArrowDownRight,
-  FileText,
   Mail,
   FileSpreadsheet,
   AlertCircle,
@@ -134,40 +133,34 @@ export default function Hero() {
           {/* Left: Offer + direct action (no kicker/eyebrow above H1) */}
           <div className="lg:col-span-6 space-y-7">
             <h1 className="display-h1">
-              Building internal web applications{' '}
-              <span className="text-[#646159]">
-                that replace manual workflows.
-              </span>
+              Replace the spreadsheets and email threads{' '}
+              <span className="text-[#646159]">slowing your team down.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#4A4943] leading-[1.65] max-w-xl">
-              Your team stops chasing emailed forms and conflicting
-              spreadsheets. Records, approvals, and daily progress stay in one
-              place built around how your people work.
+              I build internal web applications around how your staff work, so
+              records, approvals, and daily figures stay in one place.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <ContactModal
-                btnText="Discuss a Role or Project"
-                className="bg-brand hover:bg-brand-deep text-[#FCFBFA] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
-              />
+            <div className="space-y-2.5 pt-1">
+              <div className="flex flex-wrap items-center gap-4">
+                <ContactModal
+                  btnText="Talk Through Your Workflow"
+                  className="bg-brand hover:bg-brand-deep text-[#FCFBFA] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
+                />
 
-              <Link
-                href="#how-i-help"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141513] hover:text-brand underline decoration-[#141513]/35 hover:decoration-brand px-1 py-2 transition-colors"
-              >
-                See how I can help
-                <ArrowDownRight className="size-4" aria-hidden="true" />
-              </Link>
-
-              <Link
-                href="/Eloho Kennedy's resume.pdf"
-                target="_blank"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4A4943] hover:text-[#141513] px-1 py-2 transition-colors"
-              >
-                <FileText className="size-4" aria-hidden="true" />
-                Resume
-              </Link>
+                <Link
+                  href="#how-i-help"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#141513] hover:text-brand underline decoration-[#141513]/35 hover:decoration-brand px-1 py-2 transition-colors"
+                >
+                  See how I can help
+                  <ArrowDownRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <p className="text-xs text-[#5A5850]">
+                I reply within one business day with a straight take on your
+                workflow.
+              </p>
             </div>
           </div>
 
@@ -388,13 +381,19 @@ export default function Hero() {
 
           <div className="lg:col-span-8 lg:pl-8 lg:border-l lg:border-[#141513]/[0.14] space-y-2">
             <blockquote className="text-sm sm:text-base text-[#141513] leading-relaxed">
-              &ldquo;If you&apos;re looking for a developer who respects your
-              time, communicates clearly, and actually cares about the outcome,
-              you&apos;ll be very lucky to have Eloho Kennedy on your
-              project.&rdquo;
+              &ldquo;Kennedy built a hotel management system that changed how we
+              run the hotel. Everything is now digital, with{' '}
+              <mark className="bg-brand-tint text-[#141513] px-1 py-0.5 rounded-[4px] font-medium [box-decoration-break:clone]">
+                no more paper records or missing cash.
+              </mark>{' '}
+              I can{' '}
+              <mark className="bg-brand-tint text-[#141513] px-1 py-0.5 rounded-[4px] font-medium [box-decoration-break:clone]">
+                monitor operations and approve reports from my phone,
+              </mark>{' '}
+              which has made management much easier.&rdquo;
             </blockquote>
             <figcaption className="text-xs font-medium text-[#4A4943]">
-              Ksenia Vjazni · Fractional COO &amp; Business Architect
+              Emmanuel Oghounu · Director, Rockhills Hotel
             </figcaption>
           </div>
         </figure>

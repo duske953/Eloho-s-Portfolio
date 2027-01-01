@@ -10,7 +10,7 @@ const bottlenecks = [
   {
     title: 'Work stalls in inboxes and chat threads',
     description:
-      'Requests and files bounce between email and chat messages. When something stalls, a manager has to scroll back through old threads to figure out what is missing and who is holding it up.',
+      'Requests and files bounce between email and chat messages. When something stalls, a manager has to scroll back through old threads to find what is missing while approvals sit waiting.',
     beforeBadge: 'Manual · Inbox',
     afterBadge: 'One queue',
   },
@@ -24,16 +24,29 @@ const bottlenecks = [
   {
     title: 'Staff repeat the same manual checks every day',
     description:
-      'Your team verifies details by hand, copies information from one file into another, and chases incomplete submissions one message at a time.',
+      'Your team verifies details by hand, copies information from one file into another, and chases incomplete submissions one message at a time. Small copying errors have to be tracked down and fixed later.',
     beforeBadge: 'Manual checks',
     afterBadge: 'Automated check',
   },
   {
     title: 'Leadership waits for numbers that already exist',
     description:
-      'The daily figures already exist on paper or across separate folders, yet getting a straight answer still means waiting for someone to pull a manual summary together.',
+      'The daily figures already exist on paper or across separate folders, yet getting a straight answer still means waiting for someone to pull a manual summary together while missing entries go unnoticed.',
     beforeBadge: 'Delayed figures',
     afterBadge: 'Live view',
+  },
+];
+
+const alternativeLimits = [
+  {
+    alternative: 'Growing spreadsheets',
+    limit:
+      'Shared sheets handle simple lists fine. Once several people edit copies, need role-based access, or chase approvals across locations, formulas break and version conflicts pile up.',
+  },
+  {
+    alternative: 'Off-the-shelf software',
+    limit:
+      'Ready-made tools work when your process fits their layout. When approvals, permissions, or outside connections fall outside the template, staff work around the tool and fall back to chat and email.',
   },
 ];
 
@@ -130,6 +143,36 @@ export default function ProblemsSolved() {
             })}
           </RevealList>
         </div>
+
+        {/* Where spreadsheets and off-the-shelf tools hit their limit */}
+        <Reveal className="mt-16 pt-12 border-t border-[#141513]/[0.14] space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <h3 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.02em] text-[#141513] leading-tight">
+              Where spreadsheets and off-the-shelf tools hit their limit
+            </h3>
+            <p className="text-sm sm:text-base text-[#4A4943] leading-relaxed">
+              Both work well early on. They break down once your team&apos;s
+              rules and daily volume grow past what a template was built to
+              handle.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+            {alternativeLimits.map((item) => (
+              <div
+                key={item.alternative}
+                className="space-y-2 border-t border-[#141513]/[0.12] pt-4"
+              >
+                <h4 className="font-display font-semibold text-base sm:text-lg text-[#141513] leading-snug">
+                  {item.alternative}
+                </h4>
+                <p className="text-sm text-[#4A4943] leading-relaxed">
+                  {item.limit}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
       <RailTicks />
     </section>

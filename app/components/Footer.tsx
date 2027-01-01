@@ -60,13 +60,6 @@ export default function Footer() {
             >
               About
             </Link>
-            <Link
-              href="/Eloho Kennedy's resume.pdf"
-              target="_blank"
-              className="hover:text-[#141513] transition-colors"
-            >
-              Resume
-            </Link>
           </div>
 
           <div className="flex items-center gap-4 text-[#4A4943]">

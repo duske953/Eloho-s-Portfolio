@@ -3,14 +3,21 @@ import { RailTicks, Reveal } from '~/components/Motion';
 
 const faqs = [
   {
-    question: 'Do you only work in one industry?',
+    question:
+      'Why build a custom internal app instead of buying an off-the-shelf tool?',
     answer:
-      'No. I focus on how a team organizes records, permissions, workflows, and reporting. That same problem shows up across HR, fleet administration, verification, and hospitality.',
+      'Off-the-shelf tools work well when your team matches their template. When your approvals, permissions, or connected services fall outside that mold, staff work around the software and fall back to spreadsheets and chat. A custom internal app fits how your people already operate.',
   },
   {
-    question: 'What changes when a manual workflow moves into internal software?',
+    question: 'My staff are not technical. Will they actually use it?',
     answer:
-      'Your team works from shared records with clear status tracking, so nobody chases updates across separate files or messages. Repetitive checks run automatically, while decisions that need judgment stay with your staff.',
+      'That is the main thing I design for. Before building screens, I walk through how your team handles the work today and keep each screen focused on what that role needs to enter or approve. On past projects, distributed teams of around 130 staff and multi-branch operators adopted the tools in daily work.',
+  },
+  {
+    question:
+      'Do we have to stop daily operations while a new system is built?',
+    answer:
+      'No. We start with the single bottleneck causing the most friction, test working screens with a small group first, and switch over once the workflow holds up. Your existing files stay intact until the team is comfortable.',
   },
   {
     question: 'Do we need a detailed plan before reaching out?',
@@ -23,9 +30,9 @@ const faqs = [
       'Yes. On past projects, I connected payment providers, outside lookups, and verification services so records updated automatically without manual copying.',
   },
   {
-    question: 'Are you open to full-time roles or project-based work?',
+    question: 'What happens after the system goes live?',
     answer:
-      'Both, depending on fit. I am open to full-time software roles building internal applications, as well as focused projects where a team wants to replace a specific manual workflow.',
+      'I stay available to fix issues and adjust rough spots that only appear once your team depends on the tool in daily work. Support after rollout is part of how I deliver internal software.',
   },
 ];
 
@@ -43,8 +50,7 @@ export default function Faq() {
               <span className="text-[#646159]">on how I work.</span>
             </h2>
             <p className="text-base text-[#4A4943] leading-relaxed">
-              Common questions from hiring managers, founders, and operations
-              leads.
+              Common questions from founders and operations leads.
             </p>
           </div>
 

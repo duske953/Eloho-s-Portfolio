@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { FileText, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Navbar from '~/components/Navbar';
 import ContactModal from '~/components/ContactModal';
 import Cta from '~/components/Cta';
@@ -136,16 +136,15 @@ export default function AboutMePage() {
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <ContactModal
-                    btnText="Get in Touch"
+                    btnText="Talk Through Your Workflow"
                     className="bg-brand hover:bg-brand-deep text-[#FCFBFA] rounded-full px-6 py-2.5 h-auto text-sm font-semibold border-none shadow-none"
                   />
                   <Link
-                    href="/Eloho Kennedy's resume.pdf"
-                    target="_blank"
+                    href="/#proof"
                     className="inline-flex items-center gap-2 rounded-full border border-[#141513]/20 bg-[#FCFBFA] hover:bg-white px-5 py-2.5 text-sm font-medium text-[#141513] transition-colors"
                   >
-                    <FileText className="size-4" aria-hidden="true" />
-                    Download Resume
+                    See Selected Work
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -368,11 +367,11 @@ export default function AboutMePage() {
         </section>
 
         <Cta
-          heading="Want to work together or discuss a role?"
-          description="Send a short note about your team, open role, or manual workflow. I reply within one business day."
+          heading="Want to replace a manual workflow in your business?"
+          description="Send a short note about the manual process slowing your team down. I reply within one business day with clear next steps."
         >
           <ContactModal
-            btnText="Send a Message"
+            btnText="Talk Through Your Workflow"
             className="bg-[#FCFBFA] hover:bg-white text-[#141513] rounded-full px-6 py-3 h-auto text-sm font-semibold border-none shadow-none"
           />
         </Cta>

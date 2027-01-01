@@ -1,3 +1,4 @@
+import { Check, Minus } from 'lucide-react';
 import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
 
 const processSteps = [
@@ -25,6 +26,19 @@ const processSteps = [
     description:
       'Once your team starts using the system, I stay available to fix issues and adjust rough spots that only show up in daily work.',
   },
+];
+
+const customFitItems = [
+  'Daily work depends on repeated handoffs across email, chat, paper, or separate spreadsheets.',
+  'Different roles need clear rules on who can submit, view, edit, or approve records.',
+  'Leadership needs current operational or financial figures without waiting for manual summaries.',
+  'Standard off-the-shelf tools do not match how your team runs the process.',
+];
+
+const simplerToolItems = [
+  'One shared spreadsheet still handles the work cleanly with no version conflicts.',
+  'An off-the-shelf tool already covers your steps without staff working around it.',
+  'The task happens rarely enough that manual handling only takes a few minutes.',
 ];
 
 export default function Approach() {
@@ -67,6 +81,59 @@ export default function Approach() {
             </RevealItem>
           ))}
         </RevealList>
+
+        {/* Objective criteria for custom software vs simpler tools */}
+        <Reveal className="pt-12 border-t border-[#141513]/[0.16] space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <h3 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.02em] text-[#141513] leading-tight">
+              When custom internal software makes sense
+            </h3>
+            <p className="text-sm sm:text-base text-[#4A4943] leading-relaxed">
+              Building a dedicated web application is not always the first move.
+              Here is when it helps and when a simpler tool is enough.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 rounded-[20px] overflow-hidden border border-[#141513]/[0.14] bg-[#FCFBFA]">
+            <div className="p-7 sm:p-8 space-y-5 md:border-r border-b md:border-b-0 border-[#141513]/[0.12]">
+              <h4 className="font-display font-semibold text-lg text-[#141513]">
+                Worth building custom
+              </h4>
+              <ul className="space-y-3.5">
+                {customFitItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-[#2E2D29] leading-relaxed"
+                  >
+                    <span className="mt-0.5 size-5 rounded-full bg-brand-tint text-brand flex items-center justify-center shrink-0">
+                      <Check className="size-3" aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-7 sm:p-8 space-y-5 bg-[#F8F7F3]">
+              <h4 className="font-display font-semibold text-lg text-[#141513]">
+                A simpler tool is probably enough
+              </h4>
+              <ul className="space-y-3.5">
+                {simplerToolItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-[#4A4943] leading-relaxed"
+                  >
+                    <span className="mt-0.5 size-5 rounded-full bg-[#EAE8E1] text-[#5A5850] flex items-center justify-center shrink-0">
+                      <Minus className="size-3" aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
       </div>
       <RailTicks />
     </section>

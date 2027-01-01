@@ -1,31 +1,81 @@
+import { ReactNode } from 'react';
 import { RailTicks, Reveal, RevealList, RevealItem } from '~/components/Motion';
 
-const leadTestimonial = {
-  quote:
-    'Kennedy built a hotel management system that changed how we run the hotel. Everything is now digital, with no more paper records or missing cash. I can monitor operations and approve reports from my phone, which has made management much easier.',
-  name: 'Emmanuel Oghounu',
-  role: 'Director, Rockhills Hotel',
-  src: '/testimonials/emma.jpg',
+const highlightClass =
+  'bg-brand-tint text-[#141513] px-1 py-0.5 rounded-[4px] font-medium [box-decoration-break:clone]';
+
+const leadTestimonial: {
+  quote: ReactNode;
+  name: string;
+  role: string;
+  src: string;
+} = {
+  quote: (
+    <>
+      If you&apos;re looking for a developer who{' '}
+      <mark className={highlightClass}>
+        respects your time, communicates clearly, and actually cares about the
+        outcome,
+      </mark>{' '}
+      you&apos;ll be very lucky to have Eloho Kennedy on your project.
+    </>
+  ),
+  name: 'Ksenia Vjazni',
+  role: 'Fractional COO & Business Architect',
+  src: '/testimonials/Ksenija.jpeg',
 };
 
-const supportingTestimonials = [
+const supportingTestimonials: {
+  quote: ReactNode;
+  name: string;
+  role: string;
+  src: string;
+}[] = [
   {
-    quote:
-      'Working with Eloho Kennedy was a smooth experience. He is reliable, takes initiative, and handles challenges calmly. Communication was clear throughout, and he genuinely cares about delivering a good outcome.',
-    name: 'Ksenia Vjazni',
-    role: 'Fractional COO & Business Architect',
-    src: '/testimonials/Ksenija.jpeg',
+    quote: (
+      <>
+        Kennedy built a hotel management system that changed how we run the
+        hotel. Everything is now digital, with{' '}
+        <mark className={highlightClass}>
+          no more paper records or missing cash.
+        </mark>{' '}
+        I can{' '}
+        <mark className={highlightClass}>
+          monitor operations and approve reports from my phone,
+        </mark>{' '}
+        which has made management much easier.
+      </>
+    ),
+    name: 'Emmanuel Oghounu',
+    role: 'Director, Rockhills Hotel',
+    src: '/testimonials/emma.jpg',
   },
   {
-    quote:
-      'Working with Kennedy made a clear difference. Our tracking tools were set up properly, and our online presence and conversion rate increased significantly. He is fast, clear in communication, and attentive from start to finish.',
+    quote: (
+      <>
+        Working with Kennedy made a clear difference. Our tracking tools were
+        set up properly, and our{' '}
+        <mark className={highlightClass}>
+          online presence and conversion rate increased significantly.
+        </mark>{' '}
+        He is fast, clear in communication, and attentive from start to finish.
+      </>
+    ),
     name: 'Natalie Antoshchuk',
     role: 'Founder, Banister-staff',
     src: '/testimonials/Natalie.jpeg',
   },
   {
-    quote:
-      'Eloho was great to work with from start to finish. Communication was clear, and he brought all our ideas to life with patience and attention to detail. We could not have asked for a better developer for the job.',
+    quote: (
+      <>
+        Eloho was great to work with from start to finish. Communication was
+        clear, and he{' '}
+        <mark className={highlightClass}>
+          brought all our ideas to life with patience and attention to detail.
+        </mark>{' '}
+        We could not have asked for a better developer for the job.
+      </>
+    ),
     name: 'Mariia Antoshchuk',
     role: 'Head of HR',
     src: '/testimonials/Mariia.jpeg',
